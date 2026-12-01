@@ -136,14 +136,14 @@ export default function RegisterPage() {
 
   // ── Reusable input class ─────────────────────────────────────────────────
   const inputBase = (field: keyof FieldErrors) =>
-    `w-full bg-muted border ${
+    `w-full min-w-0 max-w-full bg-background border ${
       errors[field] ? "border-destructive/70" : "border-border"
-    } rounded-xl py-2.5 text-sm text-foreground placeholder-muted-foreground
-     focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all`;
+    } rounded-xl py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground
+     focus:outline-none focus:ring-2 focus:ring-ring/40 focus:border-primary transition-all`;
 
   // ── Render ──────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12 relative">
+    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-20 sm:py-24 relative overflow-x-hidden [overflow-wrap:anywhere] [&_svg]:shrink-0 min-w-0 [&>*]:min-w-0">
       {/* Theme toggle — top right */}
       <div className="absolute top-4 right-4">
         <ThemeToggle />
@@ -152,11 +152,11 @@ export default function RegisterPage() {
       <div className="w-full max-w-md">
 
         {/* ── Brand ───────────────────────────────────────────────────── */}
-        <div className="flex flex-col items-center mb-8">
-          <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center mb-4 shadow-lg shadow-primary/30">
+        <div className="flex flex-col items-center mb-8 min-w-0 [&>*]:min-w-0 text-center">
+          <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center mb-4 shadow-sm min-w-0 [&>*]:min-w-0">
             <FileText className="w-6 h-6 text-primary-foreground" />
           </div>
-          <h1 className="text-2xl font-bold text-foreground tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Create your account
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
@@ -165,19 +165,19 @@ export default function RegisterPage() {
         </div>
 
         {/* ── Card ────────────────────────────────────────────────────── */}
-        <div className="bg-card border border-border rounded-2xl p-8 shadow-xl">
+        <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm text-card-foreground">
 
           {/* General error */}
           {errors.general && (
-            <div className="mb-6 flex items-start gap-3 bg-destructive/10 border border-destructive/30 rounded-xl p-4">
+            <div className="mb-6 flex items-start gap-3 bg-destructive/10 border border-destructive/30 rounded-xl p-4 min-w-0 [&>*]:min-w-0">
               <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
-              <p className="text-sm text-destructive">{errors.general}</p>
+              <p className="text-sm text-destructive min-w-0 break-words">{errors.general}</p>
             </div>
           )}
 
           {/* Success */}
           {success && (
-            <div className="mb-6 flex items-start gap-3 bg-primary/10 border border-primary/30 rounded-xl p-4">
+            <div className="mb-6 flex items-start gap-3 bg-primary/10 border border-primary/30 rounded-xl p-4 min-w-0 [&>*]:min-w-0">
               <CheckCircle2 className="w-5 h-5 text-accent-foreground shrink-0 mt-0.5" />
               <p className="text-sm text-accent-foreground">
                 Account created! Redirecting to login…
@@ -201,11 +201,11 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   placeholder="Vivek Channe"
                   autoComplete="name"
-                  className={`${inputBase("name")} pl-10 pr-4`}
+                  className={`${inputBase("name")} pl-10 pr-4 min-w-0 max-w-full focus:border-primary`}
                 />
               </div>
               {errors.name && (
-                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1">
+                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1 min-w-0 break-words">
                   <AlertCircle className="w-3 h-3 shrink-0" />
                   {errors.name}
                 </p>
@@ -226,11 +226,11 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   placeholder="you@example.com"
                   autoComplete="email"
-                  className={`${inputBase("email")} pl-10 pr-4`}
+                  className={`${inputBase("email")} pl-10 pr-4 min-w-0 max-w-full focus:border-primary`}
                 />
               </div>
               {errors.email && (
-                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1">
+                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1 min-w-0 break-words">
                   <AlertCircle className="w-3 h-3 shrink-0" />
                   {errors.email}
                 </p>
@@ -252,11 +252,11 @@ export default function RegisterPage() {
                   placeholder="10-digit number"
                   maxLength={10}
                   autoComplete="tel"
-                  className={`${inputBase("mobile")} pl-10 pr-4`}
+                  className={`${inputBase("mobile")} pl-10 pr-4 min-w-0 max-w-full focus:border-primary`}
                 />
               </div>
               {errors.mobile && (
-                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1">
+                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1 min-w-0 break-words">
                   <AlertCircle className="w-3 h-3 shrink-0" />
                   {errors.mobile}
                 </p>
@@ -277,12 +277,12 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   placeholder="Min. 6 characters"
                   autoComplete="new-password"
-                  className={`${inputBase("password")} pl-10 pr-10`}
+                  className={`${inputBase("password")} pl-10 pr-10 min-w-0 max-w-full focus:border-primary`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors w-11 h-11 inline-flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
                 >
                   {showPassword ? (
                     <EyeOff className="w-4 h-4" />
@@ -309,7 +309,7 @@ export default function RegisterPage() {
               )}
 
               {errors.password && (
-                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1">
+                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1 min-w-0 break-words">
                   <AlertCircle className="w-3 h-3 shrink-0" />
                   {errors.password}
                 </p>
@@ -330,12 +330,12 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   placeholder="Re-enter your password"
                   autoComplete="new-password"
-                  className={`${inputBase("confirmPassword")} pl-10 pr-10`}
+                  className={`${inputBase("confirmPassword")} pl-10 pr-10 min-w-0 max-w-full focus:border-primary`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirm((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors w-11 h-11 inline-flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
                 >
                   {showConfirm ? (
                     <EyeOff className="w-4 h-4" />
@@ -345,7 +345,7 @@ export default function RegisterPage() {
                 </button>
               </div>
               {errors.confirmPassword && (
-                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1">
+                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1 min-w-0 break-words">
                   <AlertCircle className="w-3 h-3 shrink-0" />
                   {errors.confirmPassword}
                 </p>
@@ -356,10 +356,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading || success}
-              className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90
-                         text-primary-foreground py-2.5 rounded-xl text-sm font-semibold
-                         transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
-                         shadow-lg shadow-primary/20 mt-2"
+              className="w-full flex items-center justify-center gap-2 bg-primary hover:brightness-105 text-primary-foreground py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm mt-2 min-h-11 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               {loading ? (
                 <>
@@ -376,7 +373,7 @@ export default function RegisterPage() {
             Already have an account?{" "}
             <Link
               href="/auth/login"
-              className="text-accent-foreground hover:text-primary font-medium transition-colors"
+              className="text-accent-foreground hover:text-primary font-medium transition-colors min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none inline-flex items-center"
             >
               Sign in
             </Link>

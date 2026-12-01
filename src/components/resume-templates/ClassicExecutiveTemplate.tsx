@@ -26,11 +26,11 @@ export default function ClassicExecutiveTemplate({ resume }: ResumeTemplateProps
 
   return (
     <article
-      className="resume-sheet bg-white text-slate-900 font-sans"
+      className="resume-sheet min-w-0 [overflow-wrap:anywhere] print:overflow-visible print:[break-inside:auto]! bg-white text-slate-900 font-sans"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       {/* ── Header ─────────────────────────────────────────────────── */}
-      <header className="text-center pb-4 border-b-2 border-slate-900 mb-1">
+      <header className="text-center pb-4 border-b-2 border-slate-900 mb-1 print:block!">
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 uppercase">
           {info.fullname || "Your Full Name"}
         </h1>
@@ -72,12 +72,12 @@ export default function ClassicExecutiveTemplate({ resume }: ResumeTemplateProps
           <div className="space-y-3.5">
             {resume.workExperience.map((exp, i) => (
               <div key={i}>
-                <div className="flex items-baseline justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3 print:flex-row print:items-baseline [&>*]:min-w-0 min-w-0">
                   <div>
                     <span className="text-sm font-bold text-slate-900">{exp.position}</span>
                     <span className="text-xs text-slate-600"> — {exp.company}</span>
                   </div>
-                  <span className="text-[10px] font-mono text-slate-500 shrink-0 ml-2">
+                  <span className="text-[10px] font-mono text-slate-500 max-w-full sm:max-w-[45%] print:max-w-[45%] sm:text-right print:text-right">
                     {exp.startDate} – {exp.endDate}
                   </span>
                 </div>
@@ -99,10 +99,10 @@ export default function ClassicExecutiveTemplate({ resume }: ResumeTemplateProps
           <div className="space-y-3.5">
             {resume.projects.map((proj, i) => (
               <div key={i}>
-                <div className="flex items-baseline justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3 print:flex-row print:items-baseline [&>*]:min-w-0 min-w-0">
                   <span className="text-sm font-bold text-slate-900">{proj.title}</span>
                   {proj.techStack?.length > 0 && (
-                    <span className="text-[10px] font-mono text-slate-500 shrink-0 ml-2">
+                    <span className="text-[10px] font-mono text-slate-500 max-w-full sm:max-w-[45%] print:max-w-[45%] sm:text-right print:text-right">
                       {proj.techStack.join(", ")}
                     </span>
                   )}
@@ -131,7 +131,7 @@ export default function ClassicExecutiveTemplate({ resume }: ResumeTemplateProps
           <SectionHeader title="Education" />
           <div className="space-y-2">
             {resume.education.map((edu, i) => (
-              <div key={i} className="flex items-baseline justify-between">
+              <div key={i} className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3 print:flex-row print:items-baseline [&>*]:min-w-0 min-w-0">
                 <div>
                   <span className="text-sm font-bold text-slate-900">{edu.degree}</span>
                   <span className="text-xs text-slate-600"> — {edu.institution}</span>
@@ -139,7 +139,7 @@ export default function ClassicExecutiveTemplate({ resume }: ResumeTemplateProps
                     <p className="text-[10px] text-slate-500 mt-0.5">{edu.description}</p>
                   )}
                 </div>
-                <span className="text-[10px] font-mono text-slate-500 shrink-0 ml-2">
+                <span className="text-[10px] font-mono text-slate-500 max-w-full sm:max-w-[45%] print:max-w-[45%] sm:text-right print:text-right">
                   {edu.startDate} – {edu.endDate}
                 </span>
               </div>

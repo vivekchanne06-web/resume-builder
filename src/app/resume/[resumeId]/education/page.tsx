@@ -91,27 +91,27 @@ function EducationForm({
   };
 
   const inputBase = (field: keyof FormErrors) =>
-    `w-full bg-muted border ${
-      errors[field] ? "border-red-500/70" : "border-border"
-    } rounded-xl py-2.5 text-sm text-foreground placeholder-muted-foreground
-     focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent
+    `w-full min-w-0 max-w-full bg-background border ${
+      errors[field] ? "border-destructive/70" : "border-border"
+    } rounded-xl py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground
+     focus:outline-none focus:ring-2 focus:ring-ring/40 focus:border-primary
      transition-all duration-200`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center px-3 py-4 sm:px-4 min-w-0 [&>*]:min-w-0">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+        className="absolute inset-0 bg-background/80 backdrop-blur-sm"
         onClick={onClose}
       />
 
       {/* Modal */}
-      <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div className="relative bg-card border border-border rounded-2xl p-4 sm:p-6 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain text-card-foreground">
 
         {/* Header */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+        <div className="flex items-center justify-between mb-6 min-w-0 [&>*]:min-w-0">
+          <div className="flex items-center gap-2 min-w-0 [&>*]:min-w-0">
+            <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center min-w-0 [&>*]:min-w-0">
               <GraduationCap className="w-4 h-4 text-accent-foreground" />
             </div>
             <h2 className="text-base font-semibold text-foreground">
@@ -120,7 +120,7 @@ function EducationForm({
           </div>
           <button
             onClick={onClose}
-            className="text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             <X className="w-5 h-5" />
           </button>
@@ -141,11 +141,11 @@ function EducationForm({
                 value={form.institution}
                 onChange={handleChange}
                 placeholder="e.g. Smt. Kashibai Navale College of Engineering"
-                className={`${inputBase("institution")} pl-10 pr-4`}
+                className={`${inputBase("institution")} pl-10 pr-4 min-w-0 max-w-full focus:border-primary`}
               />
             </div>
             {errors.institution && (
-              <p className="text-xs text-destructive mt-1.5 flex items-center gap-1">
+              <p className="text-xs text-destructive mt-1.5 flex items-center gap-1 min-w-0 break-words">
                 <AlertCircle className="w-3 h-3 shrink-0" />
                 {errors.institution}
               </p>
@@ -165,11 +165,11 @@ function EducationForm({
                 value={form.degree}
                 onChange={handleChange}
                 placeholder="e.g. B.E. in Electronics & Telecommunication"
-                className={`${inputBase("degree")} pl-10 pr-4`}
+                className={`${inputBase("degree")} pl-10 pr-4 min-w-0 max-w-full focus:border-primary`}
               />
             </div>
             {errors.degree && (
-              <p className="text-xs text-destructive mt-1.5 flex items-center gap-1">
+              <p className="text-xs text-destructive mt-1.5 flex items-center gap-1 min-w-0 break-words">
                 <AlertCircle className="w-3 h-3 shrink-0" />
                 {errors.degree}
               </p>
@@ -177,7 +177,7 @@ function EducationForm({
           </div>
 
           {/* Start + End Date */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 min-w-0 [&>*]:min-w-0">
             <div>
               <label className="block text-sm font-medium text-foreground mb-1.5">
                 Start Date <span className="text-destructive">*</span>
@@ -189,11 +189,11 @@ function EducationForm({
                   name="startDate"
                   value={form.startDate}
                   onChange={handleChange}
-                  className={`${inputBase("startDate")} pl-10 pr-4`}
+                  className={`${inputBase("startDate")} pl-10 pr-4 min-w-0 max-w-full focus:border-primary`}
                 />
               </div>
               {errors.startDate && (
-                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1">
+                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1 min-w-0 break-words">
                   <AlertCircle className="w-3 h-3 shrink-0" />
                   {errors.startDate}
                 </p>
@@ -212,11 +212,11 @@ function EducationForm({
                   value={form.endDate}
                   onChange={handleChange}
                   placeholder="or Expected"
-                  className={`${inputBase("endDate")} pl-10 pr-4`}
+                  className={`${inputBase("endDate")} pl-10 pr-4 min-w-0 max-w-full focus:border-primary`}
                 />
               </div>
               {errors.endDate && (
-                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1">
+                <p className="text-xs text-destructive mt-1.5 flex items-center gap-1 min-w-0 break-words">
                   <AlertCircle className="w-3 h-3 shrink-0" />
                   {errors.endDate}
                 </p>
@@ -238,29 +238,22 @@ function EducationForm({
               onChange={handleChange}
               rows={3}
               placeholder="e.g. CGPA: 8.9 / 10 · Relevant coursework: DSA, OS, CN, DBMS"
-              className="w-full bg-muted border border-border rounded-xl
-                         py-2.5 px-4 text-sm text-foreground placeholder-muted-foreground resize-none
-                         focus:outline-none focus:ring-2 focus:ring-ring
-                         focus:border-transparent transition-all duration-200"
+              className="w-full bg-background border border-border rounded-xl py-2.5 px-4 text-base sm:text-sm text-foreground placeholder-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-ring/40 focus:border-primary transition-all duration-200 min-w-0 max-w-full"
             />
           </div>
         </div>
 
         {/* Modal Actions */}
-        <div className="flex gap-3 mt-6">
+        <div className="flex flex-col sm:flex-row gap-3 border-t border-border pt-5 mt-6 min-w-0 [&>*]:min-w-0">
           <button
             onClick={onClose}
-            className="flex-1 py-2.5 rounded-xl text-sm font-medium
-                       bg-muted hover:bg-muted/80 text-muted-foreground
-                       border border-border transition-all duration-200"
+            className="flex-1 py-2.5 rounded-xl text-sm font-medium bg-muted/70 hover:bg-muted text-foreground border border-border transition-all duration-200 min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
-            className="flex-1 py-2.5 rounded-xl text-sm font-semibold
-                       bg-primary hover:bg-primary/90 text-primary-foreground
-                       transition-all duration-200"
+            className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 text-primary-foreground transition-all duration-200 min-h-11 justify-center shadow-sm active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             {editIndex !== null ? "Update" : "Add Education"}
           </button>
@@ -293,20 +286,20 @@ function EducationCard({ entry, index, onEdit, onDelete }: EducationCardProps) {
   };
 
   return (
-    <div className="bg-card border border-border hover:border-primary/30 rounded-2xl p-5 transition-all duration-200">
-      <div className="flex items-start justify-between gap-3">
+    <div className="bg-card border border-border hover:border-primary/30 rounded-2xl p-4 sm:p-5 transition-all duration-200 shadow-sm hover:shadow-md text-card-foreground [&>div]:flex-col sm:[&>div]:flex-row [&>div>div:last-child]:self-end">
+      <div className="flex items-start justify-between gap-3 min-w-0 [&>*]:min-w-0">
 
         {/* Left */}
-        <div className="flex items-start gap-3 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0 mt-0.5">
+        <div className="flex items-start gap-3 min-w-0 [&>*]:min-w-0">
+          <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5 min-w-0 [&>*]:min-w-0">
             <GraduationCap className="w-4 h-4 text-accent-foreground" />
           </div>
 
           <div className="min-w-0">
-            <h3 className="font-semibold text-foreground text-sm leading-tight truncate">
+            <h3 className="font-semibold text-foreground text-sm leading-tight min-w-0 break-words">
               {entry.degree}
             </h3>
-            <p className="text-xs text-accent-foreground mt-0.5 truncate">
+            <p className="text-xs text-accent-foreground mt-0.5 min-w-0 break-words">
               {entry.institution}
             </p>
             <p className="text-xs text-muted-foreground mt-1">
@@ -314,7 +307,7 @@ function EducationCard({ entry, index, onEdit, onDelete }: EducationCardProps) {
               {entry.endDate && ` → ${formatDate(entry.endDate)}`}
             </p>
             {entry.description && (
-              <p className="text-xs text-muted-foreground mt-2 leading-relaxed line-clamp-2">
+              <p className="text-xs text-muted-foreground mt-2 leading-relaxed line-clamp-2 min-w-0 break-words">
                 {entry.description}
               </p>
             )}
@@ -322,25 +315,19 @@ function EducationCard({ entry, index, onEdit, onDelete }: EducationCardProps) {
         </div>
 
         {/* Right — actions */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0 min-w-0 [&>*]:min-w-0">
           <span className="text-[10px] text-muted-foreground font-medium mr-1">
             #{index + 1}
           </span>
           <button
             onClick={onEdit}
-            className="w-8 h-8 rounded-xl flex items-center justify-center
-                       bg-muted hover:bg-primary/10 text-muted-foreground
-                       hover:text-accent-foreground border border-border
-                       hover:border-indigo-500/30 transition-all duration-200"
+            className="w-11 h-11 rounded-xl flex items-center justify-center bg-muted/70 hover:bg-primary/10 text-foreground hover:text-accent-foreground border border-border hover:border-primary/30 transition-all duration-200 min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             <Pencil className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={onDelete}
-            className="w-8 h-8 rounded-xl flex items-center justify-center
-                       bg-muted hover:bg-red-500/10 text-muted-foreground
-                       hover:text-destructive border border-border
-                       hover:border-red-500/30 transition-all duration-200"
+            className="w-11 h-11 rounded-xl flex items-center justify-center bg-muted/70 hover:bg-destructive/10 text-foreground hover:text-destructive border border-border hover:border-destructive/30 transition-all duration-200 min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -447,7 +434,7 @@ export default function EducationPage() {
   // ── Loading ───────────────────────────────────────────────────────────
   if (pageLoading) {
     return (
-      <div className="flex items-center justify-center py-40">
+      <div className="flex items-center justify-center py-40 min-w-0 [&>*]:min-w-0">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
@@ -455,7 +442,7 @@ export default function EducationPage() {
 
   // ── Render ────────────────────────────────────────────────────────────
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 text-foreground">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 text-foreground min-w-0 overflow-x-hidden pb-10 sm:pb-14 [overflow-wrap:anywhere] [&_svg]:shrink-0">
 
       {/* Modal */}
       {modalOpen && (
@@ -472,18 +459,18 @@ export default function EducationPage() {
 
       {/* ── Page Header ───────────────────────────────────────────────── */}
       <div className="mb-8">
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+        <div className="flex items-center gap-3 mb-2 min-w-0 [&>*]:min-w-0">
+          <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 min-w-0 [&>*]:min-w-0">
             <GraduationCap className="w-5 h-5 text-accent-foreground" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Education</h1>
-            <p className="text-xs text-muted-foreground mt-0.5">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">Education</h1>
+            <p className="text-xs text-muted-foreground mt-0.5 font-mono leading-relaxed">
               Step 2 of 8 · Resume Builder
             </p>
           </div>
         </div>
-        <p className="text-sm text-muted-foreground mt-4 leading-relaxed">
+        <p className="text-sm text-muted-foreground mt-4 leading-relaxed min-w-0 break-words">
           Add your educational background — degrees, diplomas, or certifications.
           Most recent first. Include CGPA if above{" "}
           <span className="text-accent-foreground font-medium">7.5</span>.
@@ -492,15 +479,15 @@ export default function EducationPage() {
 
       {/* ── Global Error ──────────────────────────────────────────────── */}
       {globalError && (
-        <div className="mb-5 flex items-start gap-3 bg-destructive/10 border border-destructive/30 rounded-xl p-4">
+        <div className="mb-5 flex items-start gap-3 bg-destructive/10 border border-destructive/30 rounded-xl p-4 min-w-0 [&>*]:min-w-0">
           <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
-          <p className="text-sm text-destructive">{globalError}</p>
+          <p className="text-sm text-destructive min-w-0 break-words">{globalError}</p>
         </div>
       )}
 
       {/* ── Success ───────────────────────────────────────────────────── */}
       {successMsg && (
-        <div className="mb-5 flex items-start gap-3 bg-primary/10 border border-primary/30 rounded-xl p-4">
+        <div className="mb-5 flex items-start gap-3 bg-primary/10 border border-primary/30 rounded-xl p-4 min-w-0 [&>*]:min-w-0">
           <CheckCircle2 className="w-5 h-5 text-accent-foreground shrink-0 mt-0.5" />
           <p className="text-sm text-accent-foreground">{successMsg}</p>
         </div>
@@ -521,8 +508,8 @@ export default function EducationPage() {
         </div>
       ) : (
         /* ── Empty State ─────────────────────────────────────────────── */
-        <div className="border-2 border-dashed border-border rounded-2xl p-10 flex flex-col items-center justify-center text-center mb-5">
-          <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center mb-4">
+        <div className="border-2 border-dashed border-border rounded-2xl p-6 sm:p-10 flex flex-col items-center justify-center text-center mb-5 min-w-0 [&>*]:min-w-0">
+          <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center mb-4 min-w-0 [&>*]:min-w-0">
             <GraduationCap className="w-7 h-7 text-muted-foreground" />
           </div>
           <h3 className="text-sm font-semibold text-muted-foreground mb-1">
@@ -533,8 +520,7 @@ export default function EducationPage() {
           </p>
           <button
             onClick={openAddModal}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium
-                       bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-200"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 text-primary-foreground transition-all duration-200 min-h-11 justify-center shadow-sm active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             <Plus className="w-4 h-4" />
             Add Education
@@ -546,10 +532,7 @@ export default function EducationPage() {
       {entries.length > 0 && (
         <button
           onClick={openAddModal}
-          className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl
-                     text-sm font-medium text-accent-foreground border border-dashed
-                     border-indigo-500/30 hover:border-indigo-500/60
-                     hover:bg-primary/5 transition-all duration-200 mb-8"
+          className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-medium text-accent-foreground border border-dashed border-primary/30 hover:border-primary/60 hover:bg-primary/5 transition-all duration-200 mb-8 min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
         >
           <Plus className="w-4 h-4" />
           Add Another Education
@@ -557,26 +540,22 @@ export default function EducationPage() {
       )}
 
       {/* ── Navigation ────────────────────────────────────────────────── */}
-      <div className="flex items-center justify-between">
+      <div className="mt-8 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between [&>button]:w-full sm:[&>button]:w-auto [&>div]:grid [&>div]:grid-cols-1 [&>div]:gap-3 min-[400px]:[&>div]:grid-cols-2 sm:[&>div]:flex [&_button]:justify-center">
         <button
           onClick={() => router.push(`/resume/${resumeId}/personal-info`)}
           disabled={saving}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium
-                     bg-muted hover:bg-muted/80 text-muted-foreground border border-border
-                     disabled:opacity-50 transition-all duration-200"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-muted/70 hover:bg-muted text-foreground border border-border disabled:opacity-50 transition-all duration-200 min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
         >
           <ChevronLeft className="w-4 h-4" />
           Back
         </button>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0 [&>*]:min-w-0">
           {/* Save only */}
           <button
             onClick={() => handleSave(false)}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl text-sm font-medium
-                       bg-muted hover:bg-muted/80 text-muted-foreground border border-border
-                       disabled:opacity-50 transition-all duration-200 flex items-center gap-2"
+            className="px-5 py-2.5 rounded-xl text-sm font-medium bg-muted/70 hover:bg-muted text-foreground border border-border disabled:opacity-50 transition-all duration-200 flex items-center gap-2 min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             {saving && !successMsg ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -588,10 +567,7 @@ export default function EducationPage() {
           <button
             onClick={() => handleSave(true)}
             disabled={saving}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold
-                       bg-primary hover:bg-primary/90 text-primary-foreground border border-primary/40
-                       shadow-lg shadow-primary/20
-                       disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+            className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 text-primary-foreground border border-primary/40 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 min-h-11 justify-center active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             {saving ? (
               <>

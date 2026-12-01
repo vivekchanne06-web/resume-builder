@@ -128,7 +128,7 @@ function getScoreBadgeClass(score: number): string {
   if (score >= 70)
     return "bg-primary/10 text-accent-foreground border-primary/20";
   if (score >= 50)
-    return "bg-amber-500/15 text-amber-300 border-amber-500/30";
+    return "bg-muted text-muted-foreground border-border";
   return "bg-destructive/15 text-destructive border-destructive/30";
 }
 
@@ -229,7 +229,7 @@ export default function ResumePreviewPage() {
 
   if (pageLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center overflow-x-hidden [overflow-wrap:anywhere] [&_svg]:shrink-0 min-w-0 [&>*]:min-w-0 print:overflow-visible print:min-h-0">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
@@ -237,14 +237,14 @@ export default function ResumePreviewPage() {
 
   if (error || !resume) {
     return (
-      <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-card border border-destructive/30 rounded-2xl p-6 text-center space-y-4">
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-4 overflow-x-hidden [overflow-wrap:anywhere] [&_svg]:shrink-0 min-w-0 [&>*]:min-w-0 print:overflow-visible print:min-h-0">
+        <div className="max-w-md w-full bg-card border border-destructive/30 rounded-2xl p-4 sm:p-6 text-center space-y-4 shadow-sm text-card-foreground">
           <AlertCircle className="w-8 h-8 text-destructive mx-auto" />
-          <p className="text-sm text-destructive">{error || "Resume not found."}</p>
+          <p className="text-sm text-destructive min-w-0 break-words">{error || "Resume not found."}</p>
           <button
             type="button"
             onClick={() => router.push("/dashboard")}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-primary hover:bg-primary/90 text-primary-foreground transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 text-primary-foreground transition-all min-h-11 justify-center shadow-sm active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             <LayoutDashboard className="w-4 h-4" />
             Back to Dashboard
@@ -255,22 +255,22 @@ export default function ResumePreviewPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground print:bg-white print:text-black">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 print:p-0 print:max-w-none">
+    <div className="min-h-screen bg-background text-foreground print:bg-white print:text-black overflow-x-hidden [overflow-wrap:anywhere] [&_svg]:shrink-0 print:overflow-visible print:min-h-0">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 print:p-0 print:max-w-none">
 
         {/* ── Top Action Bar ─────────────────────────────────────────────── */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 print:hidden">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-4 mb-6 print:hidden min-w-0 [&>*]:min-w-0">
+          <div className="flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-center min-w-0 [&>*]:min-w-0">
             <button
               type="button"
               onClick={() => router.push(`/resume/${resumeId}/summary`)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium bg-card hover:bg-muted text-foreground border border-border transition-all"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium bg-card hover:bg-muted text-foreground border border-border transition-all min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               <ChevronLeft className="w-4 h-4" />
               Edit Summary
             </button>
             <div>
-              <h1 className="text-xl font-bold text-foreground">
+              <h1 className="text-xl font-bold tracking-tight text-foreground">
                 {resume.title || "Resume Preview"}
               </h1>
               <p className="text-xs text-muted-foreground">
@@ -279,14 +279,14 @@ export default function ResumePreviewPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center [&>button]:w-full sm:[&>button]:w-auto [&>button:first-child]:w-11">
             <ThemeToggle />
 
             <button
               type="button"
               onClick={handleEvaluateAts}
               disabled={atsLoading}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-primary hover:bg-primary/90 text-primary-foreground border border-primary/40 disabled:opacity-50 transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 text-primary-foreground border border-primary/40 disabled:opacity-50 transition-all min-h-11 justify-center shadow-sm active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               {atsLoading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -299,7 +299,7 @@ export default function ResumePreviewPage() {
             <button
               type="button"
               onClick={handleDownloadPdf}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition-all"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:brightness-105 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               <Download className="w-4 h-4" />
               Download PDF
@@ -308,7 +308,7 @@ export default function ResumePreviewPage() {
             <button
               type="button"
               onClick={() => router.push("/dashboard")}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-muted hover:bg-muted/80 text-foreground border border-border transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-muted/70 hover:bg-muted text-foreground border border-border transition-all min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               <LayoutDashboard className="w-4 h-4 text-accent-foreground" />
               Finish &amp; Dashboard
@@ -317,7 +317,7 @@ export default function ResumePreviewPage() {
         </div>
 
         {/* ── Template Selector Bar ───────────────────────────────────────── */}
-        <div className="flex flex-wrap items-center gap-2 mb-6 print:hidden">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-6 rounded-2xl border border-border bg-card p-3 sm:p-4 shadow-sm print:hidden [&>span]:sm:col-span-3 [&>button]:items-start [&>button]:text-left">
           <span className="text-xs font-medium text-muted-foreground mr-1">
             Template:
           </span>
@@ -326,10 +326,10 @@ export default function ResumePreviewPage() {
               key={id}
               type="button"
               onClick={() => setActiveTemplate(id)}
-              className={`group flex flex-col px-4 py-2 rounded-xl text-xs font-medium transition-all border ${
+              className={`group flex flex-col px-4 py-2.5 rounded-xl text-xs font-medium transition-all border min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none ${
                 activeTemplate === id
-                  ? "bg-primary text-primary-foreground border-primary/40 shadow-md shadow-primary/20"
-                  : "bg-muted text-muted-foreground border-border hover:bg-muted/80"
+                  ? "bg-primary text-primary-foreground border-primary/40 shadow-md shadow-primary/20 active:scale-[0.99]"
+                  : "bg-muted/70 text-foreground border-border hover:bg-muted"
               }`}
             >
               <span className="font-semibold">{label}</span>
@@ -348,8 +348,8 @@ export default function ResumePreviewPage() {
 
         {/* ── Post-Download Completion Banner ─────────────────────────────── */}
         {downloaded && (
-          <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-primary/10 border border-primary/30 rounded-2xl p-4 print:hidden">
-            <div className="flex items-center gap-2.5 text-sm text-accent-foreground">
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-primary/10 border border-primary/30 rounded-2xl p-4 print:hidden min-w-0 [&>*]:min-w-0">
+            <div className="flex items-center gap-2.5 text-sm text-accent-foreground min-w-0 [&>*]:min-w-0">
               <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
               <span>
                 Your resume is ready! Return to your dashboard to manage or
@@ -359,7 +359,7 @@ export default function ResumePreviewPage() {
             <button
               type="button"
               onClick={() => router.push("/dashboard")}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground transition-all shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-primary hover:brightness-105 text-primary-foreground transition-all shrink-0 min-h-11 shadow-sm active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               <LayoutDashboard className="w-4 h-4" />
               Go to Dashboard
@@ -368,10 +368,10 @@ export default function ResumePreviewPage() {
         )}
 
         {/* ── Layout Grid: Resume Document + ATS Score Sidebar ────────────── */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start print:block">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-start print:block min-w-0 [&>*]:min-w-0">
 
           {/* Printable Resume Sheet */}
-          <div className="resume-sheet lg:col-span-2 bg-white rounded-2xl shadow-2xl print:shadow-none print:rounded-none">
+          <div className="min-w-0 lg:col-span-2 bg-white rounded-2xl border border-border p-4 sm:p-7 shadow-sm print:p-0 print:border-0 print:shadow-none print:rounded-none print:overflow-visible">
             {activeTemplate === "classic" && (
               <ClassicExecutiveTemplate resume={resume} />
             )}
@@ -384,9 +384,9 @@ export default function ResumePreviewPage() {
           </div>
 
           {/* ATS Score Panel (Hidden when printing) */}
-          <aside className="bg-card border border-border rounded-2xl p-6 space-y-5 print:hidden">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+          <aside className="bg-card border border-border rounded-2xl p-4 sm:p-6 space-y-5 print:hidden shadow-sm text-card-foreground min-w-0 lg:sticky lg:top-36 [overflow-wrap:anywhere]">
+            <div className="flex flex-wrap items-center justify-between gap-3 min-w-0 [&>*]:min-w-0">
+              <div className="flex items-center gap-2 min-w-0 [&>*]:min-w-0">
                 <Award className="w-5 h-5 text-accent-foreground" />
                 <h2 className="text-base font-semibold text-foreground">
                   ATS Score Analyzer
@@ -404,14 +404,14 @@ export default function ResumePreviewPage() {
             </div>
 
             {atsError && (
-              <div className="flex items-start gap-2.5 bg-destructive/10 border border-destructive/30 rounded-xl p-3.5 text-xs text-destructive">
+              <div className="flex items-start gap-2.5 bg-destructive/10 border border-destructive/30 rounded-xl p-3.5 text-xs text-destructive min-w-0 [&>*]:min-w-0">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{atsError}</span>
               </div>
             )}
 
             {!atsReport && !atsError && (
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-xs text-muted-foreground leading-relaxed min-w-0 break-words">
                 Click{" "}
                 <strong className="text-foreground">Check ATS Score</strong> to
                 evaluate keyword match, formatting, impact metrics, readability,
@@ -427,13 +427,13 @@ export default function ResumePreviewPage() {
                       key={key}
                       className="bg-muted/60 border border-border rounded-xl p-3"
                     >
-                      <div className="flex items-center justify-between font-semibold text-foreground capitalize">
+                      <div className="flex flex-wrap items-center justify-between gap-3 font-semibold text-foreground capitalize min-w-0 [&>*]:min-w-0">
                         <span>{key}</span>
-                        <span className="text-accent-foreground">
+                        <span className="text-accent-foreground font-mono">
                           {sec.score}%
                         </span>
                       </div>
-                      <p className="text-muted-foreground mt-1 leading-relaxed">
+                      <p className="text-muted-foreground mt-1 leading-relaxed min-w-0 break-words">
                         {sec.feedback}
                       </p>
                     </div>
@@ -442,14 +442,14 @@ export default function ResumePreviewPage() {
 
                 {atsReport.missing_keywords?.length > 0 && (
                   <div>
-                    <h3 className="font-semibold text-amber-500 dark:text-amber-300 mb-1.5">
+                    <h3 className="font-semibold text-accent-foreground mb-1.5">
                       Missing Keywords
                     </h3>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-1.5 min-w-0 [&>*]:min-w-0">
                       {atsReport.missing_keywords.map((kw, i) => (
                         <span
                           key={`${kw}-${i}`}
-                          className="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-300 border border-amber-500/20"
+                          className="max-w-full rounded-full border border-primary/20 bg-accent px-2.5 py-1 text-accent-foreground [overflow-wrap:anywhere]"
                         >
                           {kw}
                         </span>

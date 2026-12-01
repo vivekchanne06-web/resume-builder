@@ -207,16 +207,16 @@ function ProjectFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center px-3 py-4 sm:px-4 min-w-0 [&>*]:min-w-0">
       <div
-        className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+        className="absolute inset-0 bg-background/80 backdrop-blur-sm"
         onClick={onClose}
       />
 
-      <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-xl shadow-2xl max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+      <div className="relative bg-card border border-border rounded-2xl p-4 sm:p-6 w-full max-w-xl shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain text-card-foreground">
+        <div className="flex items-center justify-between mb-6 min-w-0 [&>*]:min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0 [&>*]:min-w-0">
+            <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center min-w-0 [&>*]:min-w-0">
               <FolderGit2 className="w-4 h-4 text-accent-foreground" />
             </div>
             <h2 className="text-base font-semibold text-foreground">
@@ -227,16 +227,16 @@ function ProjectFormModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {errors.ai && (
-          <div className="mb-4 flex items-start gap-2.5 bg-destructive/10 border border-destructive/30 rounded-xl p-3.5">
+          <div className="mb-4 flex items-start gap-2.5 bg-destructive/10 border border-destructive/30 rounded-xl p-3.5 min-w-0 [&>*]:min-w-0">
             <AlertCircle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
-            <p className="text-xs text-destructive">{errors.ai}</p>
+            <p className="text-xs text-destructive min-w-0 break-words">{errors.ai}</p>
           </div>
         )}
 
@@ -252,12 +252,12 @@ function ProjectFormModal({
               value={form.title}
               onChange={handleFieldChange}
               placeholder="e.g. AI Battle Arena"
-              className={`w-full bg-muted border ${
-                errors.title ? "border-red-500/70" : "border-border"
-              } rounded-xl px-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all`}
+              className={`w-full bg-background border focus:border-primary ${
+                errors.title ? "border-destructive/70 focus:border-primary" : "border-border focus:border-primary"
+              } rounded-xl px-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary`}
             />
             {errors.title && (
-              <p className="text-xs text-destructive mt-1">{errors.title}</p>
+              <p className="text-xs text-destructive mt-1 min-w-0 break-words">{errors.title}</p>
             )}
           </div>
 
@@ -266,8 +266,8 @@ function ProjectFormModal({
             <label className="block text-sm font-medium text-foreground mb-1.5">
               Tech Stack <span className="text-destructive">*</span>
             </label>
-            <div className="flex gap-2">
-              <div className="relative flex-1">
+            <div className="flex gap-2 min-w-0 [&>*]:min-w-0">
+              <div className="relative flex-1 min-w-0 [&>*]:min-w-0">
                 <Layers className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
                 <input
                   type="text"
@@ -279,36 +279,36 @@ function ProjectFormModal({
                   }}
                   onKeyDown={handleTechKeyDown}
                   placeholder="e.g. Next.js, TypeScript, MongoDB"
-                  className={`w-full bg-muted border ${
-                    errors.techStack ? "border-red-500/70" : "border-border"
-                  } rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all`}
+                  className={`w-full bg-background border focus:border-primary ${
+                    errors.techStack ? "border-destructive/70 focus:border-primary" : "border-border focus:border-primary"
+                  } rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary`}
                 />
               </div>
               <button
                 type="button"
                 onClick={handleAddTech}
-                className="px-3.5 py-2.5 rounded-xl text-xs font-medium bg-muted hover:bg-gray-700 text-foreground border border-border transition-all"
+                className="px-3.5 py-2.5 rounded-xl text-xs font-medium bg-muted/70 hover:bg-muted text-foreground border border-border transition-all min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
               >
                 Add
               </button>
             </div>
             {errors.techStack && (
-              <p className="text-xs text-destructive mt-1">{errors.techStack}</p>
+              <p className="text-xs text-destructive mt-1 min-w-0 break-words">{errors.techStack}</p>
             )}
 
             {form.techStack.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 mt-2.5">
+              <div className="flex flex-wrap gap-1.5 mt-2.5 min-w-0 [&>*]:min-w-0">
                 {form.techStack.map((tech, idx) => (
                   <span
                     key={`${tech}-${idx}`}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-primary/10 text-accent-foreground border border-primary/20"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-accent text-accent-foreground border border-primary/20 max-w-full [overflow-wrap:anywhere]"
                   >
                     {tech}
                     <button
                       type="button"
                       onClick={() => handleRemoveTech(idx)}
                       aria-label={`Remove ${tech}`}
-                      className="text-accent-foreground/70 hover:text-foreground"
+                      className="text-accent-foreground/70 hover:text-foreground min-h-8 min-w-8 shrink-0 inline-flex items-center justify-center rounded-lg hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -319,7 +319,7 @@ function ProjectFormModal({
           </div>
 
           {/* GitHub & Live URLs */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 min-w-0 [&>*]:min-w-0">
             <div>
               <label className="block text-sm font-medium text-foreground mb-1.5">
                 GitHub URL
@@ -332,7 +332,7 @@ function ProjectFormModal({
                   value={form.githubUrl ?? ""}
                   onChange={handleFieldChange}
                   placeholder="https://github.com/..."
-                  className="w-full bg-muted border border-border rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all"
+                  className="w-full bg-background border border-border rounded-xl pl-10 pr-3.5 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary"
                 />
               </div>
             </div>
@@ -349,7 +349,7 @@ function ProjectFormModal({
                   value={form.liveUrl ?? ""}
                   onChange={handleFieldChange}
                   placeholder="https://your-demo.app"
-                  className="w-full bg-muted border border-border rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all"
+                  className="w-full bg-background border border-border rounded-xl pl-10 pr-3.5 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary"
                 />
               </div>
             </div>
@@ -357,7 +357,7 @@ function ProjectFormModal({
 
           {/* Description + AI Generate */}
           <div>
-            <div className="flex items-center justify-between mb-1.5">
+            <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between mb-1.5 min-w-0 [&>*]:min-w-0">
               <label className="text-sm font-medium text-foreground">
                 Description <span className="text-destructive">*</span>
               </label>
@@ -365,7 +365,7 @@ function ProjectFormModal({
                 type="button"
                 onClick={handleGenerateDescription}
                 disabled={generating}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-primary hover:bg-primary/90 text-primary-foreground border border-primary/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-primary hover:brightness-105 text-primary-foreground border border-primary/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all min-h-11 justify-center shadow-sm active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
               >
                 {generating ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -383,22 +383,22 @@ function ProjectFormModal({
               rows={6}
               disabled={generating}
               placeholder="Describe architecture, features built, and measurable impact..."
-              className={`w-full bg-muted border ${
-                errors.description ? "border-red-500/70" : "border-border"
-              } rounded-xl px-4 py-3 text-sm text-foreground placeholder-muted-foreground resize-none leading-relaxed focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 transition-all`}
+              className={`w-full bg-background border focus:border-primary ${
+                errors.description ? "border-destructive/70 focus:border-primary" : "border-border focus:border-primary"
+              } rounded-xl px-4 py-3 text-base sm:text-sm text-foreground placeholder-muted-foreground resize-none leading-relaxed focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:opacity-50 transition-all min-w-0 max-w-full focus:border-primary`}
             />
             {errors.description && (
-              <p className="text-xs text-destructive mt-1">{errors.description}</p>
+              <p className="text-xs text-destructive mt-1 min-w-0 break-words">{errors.description}</p>
             )}
           </div>
         </div>
 
-        <div className="flex gap-3 mt-6">
+        <div className="flex flex-col sm:flex-row gap-3 border-t border-border pt-5 mt-6 min-w-0 [&>*]:min-w-0">
           <button
             type="button"
             onClick={onClose}
             disabled={generating}
-            className="flex-1 py-2.5 rounded-xl text-sm font-medium bg-muted hover:bg-muted/80 text-muted-foreground border border-border transition-all"
+            className="flex-1 py-2.5 rounded-xl text-sm font-medium bg-muted/70 hover:bg-muted text-foreground border border-border transition-all min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             Cancel
           </button>
@@ -406,7 +406,7 @@ function ProjectFormModal({
             type="button"
             onClick={handleSaveProject}
             disabled={generating}
-            className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:bg-primary/90 text-primary-foreground transition-all"
+            className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 text-primary-foreground transition-all min-h-11 justify-center shadow-sm active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             {editIndex !== null ? "Update Project" : "Add Project"}
           </button>
@@ -523,15 +523,15 @@ export default function ProjectsPage() {
 
   if (pageLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center overflow-x-hidden [overflow-wrap:anywhere] [&_svg]:shrink-0 min-w-0 [&>*]:min-w-0">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden [overflow-wrap:anywhere] [&_svg]:shrink-0">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 min-w-0 overflow-x-hidden pb-10 sm:pb-14">
         {modalOpen && (
           <ProjectFormModal
             initial={formInitial}
@@ -548,18 +548,18 @@ export default function ProjectsPage() {
 
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-3 mb-2 min-w-0 [&>*]:min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 min-w-0 [&>*]:min-w-0">
               <FolderGit2 className="w-5 h-5 text-accent-foreground" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-foreground">Projects</h1>
-              <p className="text-xs text-muted-foreground mt-0.5">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">Projects</h1>
+              <p className="text-xs text-muted-foreground mt-0.5 font-mono leading-relaxed">
                 Step 4 of 8 · Resume Builder
               </p>
             </div>
           </div>
-          <p className="text-sm text-muted-foreground mt-4 leading-relaxed">
+          <p className="text-sm text-muted-foreground mt-4 leading-relaxed min-w-0 break-words">
             Highlight hands-on builds with clear tech stacks, repository/live
             links, and action-driven bullet points generated by AI.
           </p>
@@ -567,14 +567,14 @@ export default function ProjectsPage() {
 
         {/* Alerts */}
         {error && (
-          <div className="mb-5 flex items-start gap-3 bg-destructive/10 border border-destructive/30 rounded-xl p-4">
+          <div className="mb-5 flex items-start gap-3 bg-destructive/10 border border-destructive/30 rounded-xl p-4 min-w-0 [&>*]:min-w-0">
             <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
-            <p className="text-sm text-destructive">{error}</p>
+            <p className="text-sm text-destructive min-w-0 break-words">{error}</p>
           </div>
         )}
 
         {successMsg && (
-          <div className="mb-5 flex items-start gap-3 bg-primary/10 border border-primary/30 rounded-xl p-4">
+          <div className="mb-5 flex items-start gap-3 bg-primary/10 border border-primary/30 rounded-xl p-4 min-w-0 [&>*]:min-w-0">
             <CheckCircle2 className="w-5 h-5 text-accent-foreground shrink-0 mt-0.5" />
             <p className="text-sm text-accent-foreground">{successMsg}</p>
           </div>
@@ -586,11 +586,11 @@ export default function ProjectsPage() {
             {projects.map((proj, index) => (
               <div
                 key={proj._id ?? `${proj.title}-${index}`}
-                className="bg-card border border-border hover:border-primary/30 rounded-2xl p-5 transition-all"
+                className="bg-card border border-border hover:border-primary/30 rounded-2xl p-4 sm:p-5 transition-all shadow-sm hover:shadow-md text-card-foreground [&>div]:flex-col sm:[&>div]:flex-row [&>div>div:last-child]:self-end"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2.5 flex-wrap">
+                <div className="flex items-start justify-between gap-4 min-w-0 [&>*]:min-w-0">
+                  <div className="min-w-0 flex-1 [&>*]:min-w-0">
+                    <div className="flex items-center gap-2.5 flex-wrap min-w-0 [&>*]:min-w-0">
                       <h3 className="text-base font-semibold text-foreground">
                         {proj.title}
                       </h3>
@@ -600,11 +600,11 @@ export default function ProjectsPage() {
                     </div>
 
                     {proj.techStack?.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mt-2.5">
+                      <div className="flex flex-wrap gap-1.5 mt-2.5 min-w-0 [&>*]:min-w-0">
                         {proj.techStack.map((tech, tIdx) => (
                           <span
                             key={`${tech}-${tIdx}`}
-                            className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-primary/10 text-accent-foreground border border-primary/15"
+                            className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent text-accent-foreground border border-primary/15 max-w-full [overflow-wrap:anywhere]"
                           >
                             {tech}
                           </span>
@@ -612,12 +612,12 @@ export default function ProjectsPage() {
                       </div>
                     )}
 
-                    <p className="text-xs text-foreground mt-3 whitespace-pre-line leading-relaxed">
+                    <p className="text-xs text-foreground mt-3 whitespace-pre-line leading-relaxed min-w-0 break-words">
                       {proj.description}
                     </p>
 
                     {(proj.githubUrl || proj.liveUrl) && (
-                      <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-accent-foreground">
+                      <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-accent-foreground min-w-0 [&>*]:min-w-0">
                         {proj.githubUrl && (
                           <a
                             href={proj.githubUrl}
@@ -644,12 +644,12 @@ export default function ProjectsPage() {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center gap-1.5 shrink-0 min-w-0 [&>*]:min-w-0">
                     <button
                       type="button"
                       onClick={() => openEditModal(index)}
                       aria-label={`Edit ${proj.title}`}
-                      className="w-8 h-8 rounded-xl flex items-center justify-center bg-muted hover:bg-primary/10 text-muted-foreground hover:text-accent-foreground border border-border transition-all"
+                      className="w-11 h-11 rounded-xl flex items-center justify-center bg-muted/70 hover:bg-primary/10 text-foreground hover:text-accent-foreground border border-border transition-all min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
@@ -657,7 +657,7 @@ export default function ProjectsPage() {
                       type="button"
                       onClick={() => handleDeleteProject(index)}
                       aria-label={`Delete ${proj.title}`}
-                      className="w-8 h-8 rounded-xl flex items-center justify-center bg-muted hover:bg-destructive/10 text-muted-foreground hover:text-destructive border border-border transition-all"
+                      className="w-11 h-11 rounded-xl flex items-center justify-center bg-muted/70 hover:bg-destructive/10 text-foreground hover:text-destructive border border-border transition-all min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -667,8 +667,8 @@ export default function ProjectsPage() {
             ))}
           </div>
         ) : (
-          <div className="border-2 border-dashed border-border rounded-2xl p-10 flex flex-col items-center justify-center text-center mb-5">
-            <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center mb-4">
+          <div className="border-2 border-dashed border-border rounded-2xl p-6 sm:p-10 flex flex-col items-center justify-center text-center mb-5 min-w-0 [&>*]:min-w-0">
+            <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center mb-4 min-w-0 [&>*]:min-w-0">
               <FolderGit2 className="w-7 h-7 text-muted-foreground" />
             </div>
             <h3 className="text-sm font-semibold text-foreground mb-1">
@@ -681,7 +681,7 @@ export default function ProjectsPage() {
             <button
               type="button"
               onClick={openAddModal}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-primary hover:bg-primary/90 text-primary-foreground transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 text-primary-foreground transition-all min-h-11 justify-center shadow-sm active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               <Plus className="w-4 h-4" />
               Add Project
@@ -693,7 +693,7 @@ export default function ProjectsPage() {
           <button
             type="button"
             onClick={openAddModal}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-medium text-accent-foreground border border-dashed border-primary/30 hover:border-primary/60 hover:bg-primary/5 transition-all mb-8"
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-medium text-accent-foreground border border-dashed border-primary/30 hover:border-primary/60 hover:bg-primary/5 transition-all mb-8 min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             <Plus className="w-4 h-4" />
             Add Another Project
@@ -701,23 +701,23 @@ export default function ProjectsPage() {
         )}
 
         {/* Navigation */}
-        <div className="flex items-center justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between [&>button]:w-full sm:[&>button]:w-auto [&>div]:grid [&>div]:grid-cols-1 [&>div]:gap-3 min-[400px]:[&>div]:grid-cols-2 sm:[&>div]:flex [&_button]:justify-center">
           <button
             type="button"
             onClick={() => router.push(`/resume/${resumeId}/skills`)}
             disabled={saving}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-muted hover:bg-muted/80 text-muted-foreground border border-border disabled:opacity-50 transition-all"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-muted/70 hover:bg-muted text-foreground border border-border disabled:opacity-50 transition-all min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             <ChevronLeft className="w-4 h-4" />
             Back
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0 [&>*]:min-w-0">
             <button
               type="button"
               onClick={() => handleSave(false)}
               disabled={saving}
-              className="px-5 py-2.5 rounded-xl text-sm font-medium bg-muted hover:bg-muted/80 text-muted-foreground border border-border disabled:opacity-50 transition-all flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl text-sm font-medium bg-muted/70 hover:bg-muted text-foreground border border-border disabled:opacity-50 transition-all flex items-center gap-2 min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               {saving && !successMsg && (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -729,7 +729,7 @@ export default function ProjectsPage() {
               type="button"
               onClick={() => handleSave(true)}
               disabled={saving}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:bg-primary/90 text-primary-foreground border border-primary/40 shadow-lg shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 text-primary-foreground border border-primary/40 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all min-h-11 justify-center active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               {saving ? (
                 <>

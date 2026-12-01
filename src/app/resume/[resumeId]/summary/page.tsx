@@ -28,8 +28,8 @@ interface ResumeSummaryPayload {
 
 function getWordCountColor(count: number): string {
   if (count === 0) return "text-muted-foreground";
-  if (count < 50) return "text-yellow-400";
-  if (count <= 80) return "text-green-400";
+  if (count < 50) return "text-muted-foreground";
+  if (count <= 80) return "text-accent-foreground";
   return "text-destructive";
 }
 
@@ -176,31 +176,31 @@ export default function SummaryPage() {
 
   if (pageLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center overflow-x-hidden [overflow-wrap:anywhere] [&_svg]:shrink-0 min-w-0 [&>*]:min-w-0">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden [overflow-wrap:anywhere] [&_svg]:shrink-0">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 min-w-0 overflow-x-hidden pb-10 sm:pb-14">
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-3 mb-2 min-w-0 [&>*]:min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 min-w-0 [&>*]:min-w-0">
               <FileText className="w-5 h-5 text-accent-foreground" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-foreground">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
                 Professional Summary
               </h1>
-              <p className="text-xs text-muted-foreground mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5 font-mono leading-relaxed">
                 Step 7 of 8 · Resume Builder
               </p>
             </div>
           </div>
-          <p className="text-sm text-muted-foreground mt-4 leading-relaxed">
+          <p className="text-sm text-muted-foreground mt-4 leading-relaxed min-w-0 break-words">
             Synthesize your role focus, key technical skills, and measurable
             impact into a concise{" "}
             <span className="text-accent-foreground font-medium">50–80 word</span>{" "}
@@ -210,22 +210,22 @@ export default function SummaryPage() {
 
         {/* Alerts */}
         {error && (
-          <div className="mb-5 flex items-start gap-3 bg-destructive/10 border border-destructive/30 rounded-xl p-4">
+          <div className="mb-5 flex items-start gap-3 bg-destructive/10 border border-destructive/30 rounded-xl p-4 min-w-0 [&>*]:min-w-0">
             <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
-            <p className="text-sm text-destructive">{error}</p>
+            <p className="text-sm text-destructive min-w-0 break-words">{error}</p>
           </div>
         )}
 
         {successMsg && (
-          <div className="mb-5 flex items-start gap-3 bg-primary/10 border border-primary/30 rounded-xl p-4">
+          <div className="mb-5 flex items-start gap-3 bg-primary/10 border border-primary/30 rounded-xl p-4 min-w-0 [&>*]:min-w-0">
             <CheckCircle2 className="w-5 h-5 text-accent-foreground shrink-0 mt-0.5" />
             <p className="text-sm text-accent-foreground">{successMsg}</p>
           </div>
         )}
 
         {/* Editor Card */}
-        <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-card border border-border rounded-2xl p-4 sm:p-6 space-y-4 shadow-sm text-card-foreground">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0 [&>*]:min-w-0">
             <div>
               <label
                 htmlFor="summary-textarea"
@@ -233,7 +233,7 @@ export default function SummaryPage() {
               >
                 Summary Statement
               </label>
-              <p className="text-xs text-muted-foreground mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5 font-mono leading-relaxed">
                 {resumeMeta.jobTitle && resumeMeta.experienceLevel
                   ? `Context: ${resumeMeta.experienceLevel} · ${resumeMeta.jobTitle} (${resumeMeta.skills.length} skills)`
                   : "Set Job Title & Experience Level in Personal Info for best AI results"}
@@ -244,7 +244,7 @@ export default function SummaryPage() {
               type="button"
               onClick={handleGenerateSummary}
               disabled={generating || saving}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-primary hover:bg-primary/90 border border-indigo-500/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 border border-primary/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all shrink-0 min-h-11 text-primary-foreground shadow-sm active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               {generating ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -265,13 +265,13 @@ export default function SummaryPage() {
             rows={7}
             disabled={generating}
             placeholder="Write a crisp 50–80 word summary highlighting your core stack, experience, and impact, or click Generate with AI..."
-            className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-sm text-foreground placeholder-muted-foreground resize-none leading-relaxed focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent disabled:opacity-50 transition-all"
+            className="w-full bg-background border border-border rounded-xl px-4 py-3 text-base sm:text-sm text-foreground placeholder-muted-foreground resize-none leading-relaxed focus:outline-none focus:ring-2 focus:ring-ring/40 focus:border-primary disabled:opacity-50 transition-all min-w-0 max-w-full"
           />
 
           {/* Word & Character Counter */}
-          <div className="flex items-center justify-between text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs min-w-0 [&>*]:min-w-0">
             <div
-              className={`flex items-center gap-1.5 font-medium transition-colors ${getWordCountColor(
+              className={`flex items-center gap-1.5 font-medium transition-colors min-w-0 [&>*]:min-w-0 ${getWordCountColor(
                 wordCount
               )}`}
             >
@@ -288,10 +288,10 @@ export default function SummaryPage() {
             <div
               className={`h-full rounded-full transition-all duration-300 ${
                 isIdealLength
-                  ? "bg-green-500"
+                  ? "bg-primary"
                   : wordCount > 80
-                  ? "bg-red-500"
-                  : "bg-indigo-500"
+                  ? "bg-destructive"
+                  : "bg-primary/40"
               }`}
               style={{ width: `${Math.min((wordCount / 80) * 100, 100)}%` }}
             />
@@ -299,30 +299,30 @@ export default function SummaryPage() {
         </div>
 
         {/* ATS Guidelines Card */}
-        <div className="mt-5 bg-amber-500/5 border border-amber-500/20 rounded-2xl p-5">
-          <div className="flex items-center gap-2 mb-3">
-            <Lightbulb className="w-4 h-4 text-amber-400" />
-            <h2 className="text-sm font-semibold text-amber-300">
+        <div className="mt-5 bg-primary/5 border border-primary/20 rounded-2xl p-5">
+          <div className="flex items-center gap-2 mb-3 min-w-0 [&>*]:min-w-0">
+            <Lightbulb className="w-4 h-4 text-accent-foreground" />
+            <h2 className="text-sm font-semibold text-accent-foreground">
               ATS Summary Best Practices
             </h2>
           </div>
           <ul className="space-y-2 text-xs text-muted-foreground">
             <li className="flex items-start gap-2">
-              <span className="text-amber-400 font-bold mt-0.5 shrink-0">→</span>
+              <span className="text-accent-foreground font-bold mt-0.5 shrink-0">→</span>
               <span>
                 Lead with your target role and experience profile so recruiters
                 immediately see alignment.
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-amber-400 font-bold mt-0.5 shrink-0">→</span>
+              <span className="text-accent-foreground font-bold mt-0.5 shrink-0">→</span>
               <span>
                 Weave your top technical skills and measurable outcomes into a
                 tight 50–80 word block.
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-amber-400 font-bold mt-0.5 shrink-0">→</span>
+              <span className="text-accent-foreground font-bold mt-0.5 shrink-0">→</span>
               <span>
                 Avoid first-person pronouns (&ldquo;I&rdquo;, &ldquo;my&rdquo;)
                 and keep formatting clean plain text.
@@ -332,23 +332,23 @@ export default function SummaryPage() {
         </div>
 
         {/* Navigation */}
-        <div className="flex items-center justify-between mt-8">
+        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between [&>button]:w-full sm:[&>button]:w-auto [&>div]:grid [&>div]:grid-cols-1 [&>div]:gap-3 min-[400px]:[&>div]:grid-cols-2 sm:[&>div]:flex [&_button]:justify-center">
           <button
             type="button"
             onClick={() => router.push(`/resume/${resumeId}/achievements`)}
             disabled={saving}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-muted hover:bg-muted/80 text-muted-foreground border border-border disabled:opacity-50 transition-all"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-muted/70 hover:bg-muted text-foreground border border-border disabled:opacity-50 transition-all min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             <ChevronLeft className="w-4 h-4" />
             Back
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0 [&>*]:min-w-0">
             <button
               type="button"
               onClick={() => handleSave(false)}
               disabled={saving || generating}
-              className="px-5 py-2.5 rounded-xl text-sm font-medium bg-muted hover:bg-muted/80 text-muted-foreground border border-border disabled:opacity-50 transition-all flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl text-sm font-medium bg-muted/70 hover:bg-muted text-foreground border border-border disabled:opacity-50 transition-all flex items-center gap-2 min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               {saving && !successMsg && (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -360,7 +360,7 @@ export default function SummaryPage() {
               type="button"
               onClick={() => handleSave(true)}
               disabled={saving || generating}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:bg-primary/90 text-primary-foreground border border-primary/40 shadow-lg shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 text-primary-foreground border border-primary/40 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all min-h-11 justify-center active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               {saving ? (
                 <>

@@ -57,7 +57,7 @@ export default function HomePage() {
         color: "var(--foreground)",
         fontFamily: "var(--font-sans)",
       }}
-      className="min-h-screen flex flex-col transition-colors"
+      className="min-h-screen flex flex-col transition-colors overflow-x-hidden [overflow-wrap:anywhere] [&_svg]:shrink-0 min-w-0 [&>*]:min-w-0"
     >
       {/* Top Navigation */}
       <header
@@ -67,14 +67,14 @@ export default function HomePage() {
         }}
         className="border-b sticky top-0 z-20 backdrop-blur"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-3 py-3 sm:h-18 sm:flex-row sm:items-center sm:justify-between sm:py-0 min-w-0 [&>*]:min-w-0">
+          <Link href="/" className="flex items-center gap-2.5 min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none">
             <div
               style={{
                 backgroundColor: "var(--primary)",
                 color: "var(--primary-foreground)",
               }}
-              className="w-9 h-9 rounded-xl flex items-center justify-center shadow-sm"
+              className="w-9 h-9 rounded-xl flex items-center justify-center shadow-sm min-w-0 [&>*]:min-w-0"
             >
               <FileText className="w-5 h-5" />
             </div>
@@ -86,11 +86,11 @@ export default function HomePage() {
             </span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0 [&>*]:min-w-0 flex-wrap justify-center">
             <Link
               href="/auth/login"
               style={{ color: "var(--muted-foreground)" }}
-              className="px-4 py-2 rounded-xl text-sm font-medium hover:opacity-80 transition-opacity"
+              className="px-4 py-2.5 rounded-xl text-sm font-medium hover:opacity-80 transition-opacity min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               Sign In
             </Link>
@@ -100,7 +100,7 @@ export default function HomePage() {
                 backgroundColor: "var(--primary)",
                 color: "var(--primary-foreground)",
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold hover:brightness-105 transition-all min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none shadow-sm active:scale-[0.99]"
             >
               Get Started
               <ArrowRight className="w-4 h-4" />
@@ -111,7 +111,7 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <main className="flex-1">
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-14">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-16 sm:pb-20">
           <div className="max-w-3xl">
             <div
               style={{
@@ -119,7 +119,7 @@ export default function HomePage() {
                 borderColor: "var(--ring)",
                 color: "var(--accent-foreground)",
               }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-semibold mb-6"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-semibold mb-6 min-w-0 [&>*]:min-w-0"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Mint Signal · AI-Powered ATS Resume Builder</span>
@@ -138,7 +138,7 @@ export default function HomePage() {
                   backgroundColor: "var(--accent)",
                   color: "var(--accent-foreground)",
                 }}
-                className="px-2 py-0.5 rounded-lg"
+                className="px-2 py-0.5 rounded-lg box-decoration-clone"
               >
                 ATS-ready resume
               </span>{" "}
@@ -147,21 +147,21 @@ export default function HomePage() {
 
             <p
               style={{ color: "var(--muted-foreground)" }}
-              className="text-base mt-5 leading-relaxed max-w-2xl"
+              className="text-base mt-5 leading-relaxed max-w-2xl min-w-0 break-words"
             >
               New here? Create a free account to manage multiple resumes,
               generate quantified bullets and summaries with AI, check your ATS
               score, and download a clean PDF whenever you are ready.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 mt-8">
+            <div className="flex flex-wrap items-center gap-4 mt-8 min-w-0 [&>*]:min-w-0 [&>a]:w-full sm:[&>a]:w-auto">
               <Link
                 href="/auth/register"
                 style={{
                   backgroundColor: "var(--primary)",
                   color: "var(--primary-foreground)",
                 }}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold hover:brightness-105 transition-all min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none shadow-sm active:scale-[0.99]"
               >
                 Create Free Account
                 <ArrowRight className="w-4 h-4" />
@@ -174,7 +174,7 @@ export default function HomePage() {
                   color: "var(--card-foreground)",
                   borderColor: "var(--border)",
                 }}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium border hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium border hover:bg-muted transition-all min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
               >
                 Already have an account? Login
               </Link>
@@ -182,7 +182,7 @@ export default function HomePage() {
 
             <div
               style={{ color: "var(--muted-foreground)" }}
-              className="flex flex-wrap items-center gap-6 mt-8 text-xs"
+              className="flex flex-wrap items-center gap-6 mt-8 text-xs min-w-0 [&>*]:min-w-0"
             >
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2
@@ -215,10 +215,10 @@ export default function HomePage() {
             backgroundColor: "var(--muted)",
             borderColor: "var(--border)",
           }}
-          className="border-y py-10"
+          className="border-y py-6 sm:py-10"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="flex items-center justify-between gap-4 mb-6">
+            <div className="flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 min-w-0 [&>*]:min-w-0">
               <div>
                 <h2
                   style={{ color: "var(--accent-foreground)" }}
@@ -236,14 +236,14 @@ export default function HomePage() {
               <Link
                 href="/dashboard"
                 style={{ color: "var(--accent-foreground)" }}
-                className="text-xs font-semibold hover:underline inline-flex items-center gap-1"
+                className="text-xs font-semibold hover:underline inline-flex items-center gap-1 min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
               >
                 Open Dashboard
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 min-w-0 [&>*]:min-w-0">
               {WORKFLOW_STEPS.map((item) => (
                 <div
                   key={item.step}
@@ -251,7 +251,7 @@ export default function HomePage() {
                     backgroundColor: "var(--card)",
                     borderColor: "var(--border)",
                   }}
-                  className="border rounded-xl p-3.5"
+                  className="border rounded-xl p-3.5 min-w-0 shadow-sm"
                 >
                   <span
                     style={{
@@ -276,7 +276,7 @@ export default function HomePage() {
 
         {/* Feature Cards */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 min-w-0 [&>*]:min-w-0">
             {FEATURE_CARDS.map((feature) => {
               const Icon = feature.icon;
               return (
@@ -286,7 +286,7 @@ export default function HomePage() {
                     backgroundColor: "var(--card)",
                     borderColor: "var(--border)",
                   }}
-                  className="border rounded-2xl p-6 transition-all"
+                  className="min-w-0 rounded-2xl border border-border bg-card text-card-foreground p-5 sm:p-7 shadow-sm transition-shadow hover:shadow-md"
                 >
                   <div
                     style={{
@@ -294,7 +294,7 @@ export default function HomePage() {
                       borderColor: "var(--ring)",
                       color: "var(--accent-foreground)",
                     }}
-                    className="w-10 h-10 rounded-xl border flex items-center justify-center mb-4"
+                    className="w-10 h-10 rounded-xl border flex items-center justify-center mb-4 min-w-0 [&>*]:min-w-0"
                   >
                     <Icon className="w-5 h-5" />
                   </div>
@@ -306,7 +306,7 @@ export default function HomePage() {
                   </h3>
                   <p
                     style={{ color: "var(--muted-foreground)" }}
-                    className="text-xs sm:text-sm mt-2 leading-relaxed"
+                    className="text-xs sm:text-sm mt-2 leading-relaxed min-w-0 break-words"
                   >
                     {feature.description}
                   </p>
@@ -323,7 +323,7 @@ export default function HomePage() {
           borderColor: "var(--border)",
           color: "var(--muted-foreground)",
         }}
-        className="border-t py-6 text-center text-xs"
+        className="border-t py-6 text-center text-xs px-4 leading-relaxed"
       >
         AI Resume Builder · Next.js App Router, TypeScript & Tailwind CSS
       </footer>

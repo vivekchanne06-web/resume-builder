@@ -45,11 +45,11 @@ export default function EditorialSplitTemplate({ resume }: ResumeTemplateProps) 
 
   return (
     <article
-      className="resume-sheet bg-white text-slate-900 template-editorial"
+      className="resume-sheet min-w-0 [overflow-wrap:anywhere] print:overflow-visible print:[break-inside:auto]! bg-white text-slate-900 template-editorial"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       {/* ── Full-width header ─────────────────────────────────────── */}
-      <header className="pb-4 mb-4 border-b-2 border-slate-900">
+      <header className="pb-4 mb-4 border-b-2 border-slate-900 print:block!">
         <h1
           className="text-2xl font-bold tracking-tight text-slate-900"
           style={{ fontFamily: "'Lora', serif" }}
@@ -68,11 +68,11 @@ export default function EditorialSplitTemplate({ resume }: ResumeTemplateProps) 
       </header>
 
       {/* ── Two-column body ───────────────────────────────────────── */}
-      <div className="grid grid-cols-[200px_1fr] gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-[160px_minmax(0,1fr)] xl:grid-cols-[180px_minmax(0,1fr)] gap-4 sm:gap-5 print:grid-cols-[160px_minmax(0,1fr)] print:gap-5 [&>*]:min-w-0 min-w-0">
 
         {/* LEFT SIDEBAR ─────────────────────────────────────────── */}
         <aside
-          className="sidebar-col rounded-lg p-4"
+          className="sidebar-col rounded-lg p-4 min-w-0 print:block!"
           style={{ background: "#f5f5f5" }}
         >
           {/* Contact */}
@@ -131,11 +131,11 @@ export default function EditorialSplitTemplate({ resume }: ResumeTemplateProps) 
           {/* Technical Skills */}
           {resume.skills && resume.skills.length > 0 && (
             <SidebarSection title="Technical Skills">
-              <div className="flex flex-wrap gap-1">
+              <div className="flex flex-wrap gap-1 min-w-0">
                 {resume.skills.map((skill, i) => (
                   <span
                     key={i}
-                    className="px-1.5 py-0.5 rounded text-[9px] font-medium"
+                    className="px-1.5 py-0.5 rounded text-[9px] font-medium max-w-full [overflow-wrap:anywhere]"
                     style={{
                       background: "#ecfdf5",
                       color: "#065f46",
@@ -203,7 +203,7 @@ export default function EditorialSplitTemplate({ resume }: ResumeTemplateProps) 
               <div className="space-y-4">
                 {resume.workExperience.map((exp, i) => (
                   <div key={i}>
-                    <div className="flex items-baseline justify-between">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3 print:flex-row print:items-baseline [&>*]:min-w-0 min-w-0">
                       <div>
                         <span
                           className="text-sm font-bold text-slate-900"
@@ -234,7 +234,7 @@ export default function EditorialSplitTemplate({ resume }: ResumeTemplateProps) 
               <div className="space-y-4">
                 {resume.projects.map((proj, i) => (
                   <div key={i}>
-                    <div className="flex items-baseline justify-between flex-wrap gap-1">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3 print:flex-row print:items-baseline [&>*]:min-w-0 flex-wrap min-w-0">
                       <span
                         className="text-sm font-bold text-slate-900"
                         style={{ fontFamily: "'Lora', serif" }}
@@ -246,7 +246,7 @@ export default function EditorialSplitTemplate({ resume }: ResumeTemplateProps) 
                       )}
                     </div>
                     {(proj.githubUrl || proj.liveUrl) && (
-                      <div className="flex gap-3 mt-0.5">
+                      <div className="flex gap-3 mt-0.5 min-w-0">
                         {proj.githubUrl && (
                           <a
                             href={proj.githubUrl}

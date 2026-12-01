@@ -236,29 +236,29 @@ export default function PersonalInfoPage() {
 
   if (pageLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center overflow-x-hidden [overflow-wrap:anywhere] [&_svg]:shrink-0 min-w-0 [&>*]:min-w-0">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden [overflow-wrap:anywhere] [&_svg]:shrink-0">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 min-w-0 overflow-x-hidden pb-10 sm:pb-14">
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-3 mb-2 min-w-0 [&>*]:min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 min-w-0 [&>*]:min-w-0">
               <User className="w-5 h-5 text-accent-foreground" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-foreground">Personal Info</h1>
-              <p className="text-xs text-muted-foreground mt-0.5">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">Personal Info</h1>
+              <p className="text-xs text-muted-foreground mt-0.5 font-mono leading-relaxed">
                 Step 1 of 8 · Resume Builder
               </p>
             </div>
           </div>
-          <p className="text-sm text-muted-foreground mt-4 leading-relaxed">
+          <p className="text-sm text-muted-foreground mt-4 leading-relaxed min-w-0 break-words">
             Set your resume title, target role, experience level, contact
             details, and developer profile links. Later AI steps use your{" "}
             <span className="text-accent-foreground font-medium">Job Title</span> and{" "}
@@ -268,21 +268,21 @@ export default function PersonalInfoPage() {
 
         {/* Alerts */}
         {errorMsg && (
-          <div className="mb-5 flex items-start gap-3 bg-destructive/10 border border-destructive/30 rounded-xl p-4">
+          <div className="mb-5 flex items-start gap-3 bg-destructive/10 border border-destructive/30 rounded-xl p-4 min-w-0 [&>*]:min-w-0">
             <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
-            <p className="text-sm text-destructive">{errorMsg}</p>
+            <p className="text-sm text-destructive min-w-0 break-words">{errorMsg}</p>
           </div>
         )}
 
         {successMsg && (
-          <div className="mb-5 flex items-start gap-3 bg-primary/10 border border-primary/30 rounded-xl p-4">
+          <div className="mb-5 flex items-start gap-3 bg-primary/10 border border-primary/30 rounded-xl p-4 min-w-0 [&>*]:min-w-0">
             <CheckCircle2 className="w-5 h-5 text-accent-foreground shrink-0 mt-0.5" />
             <p className="text-sm text-accent-foreground">{successMsg}</p>
           </div>
         )}
 
         {/* Form Card */}
-        <div className="bg-card border border-border rounded-2xl p-6 space-y-5">
+        <div className="bg-card border border-border rounded-2xl p-4 sm:p-6 space-y-5 shadow-sm text-card-foreground">
           {/* Resume Title */}
           <div>
             <label
@@ -300,13 +300,13 @@ export default function PersonalInfoPage() {
                 value={title}
                 onChange={handleFieldChange}
                 placeholder="e.g. Full-Stack Developer Resume"
-                className="w-full bg-muted border border-border rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all"
+                className="w-full bg-background border border-border rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary"
               />
             </div>
           </div>
 
           {/* Target Job Title & Experience Level */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 min-w-0 [&>*]:min-w-0">
             <div>
               <label
                 htmlFor="jobTitle"
@@ -323,13 +323,13 @@ export default function PersonalInfoPage() {
                   value={jobTitle}
                   onChange={handleFieldChange}
                   placeholder="e.g. Full-Stack Developer"
-                  className={`w-full bg-muted border ${
-                    errors.jobTitle ? "border-red-500/70" : "border-border"
-                  } rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all`}
+                  className={`w-full bg-background border focus:border-primary ${
+                    errors.jobTitle ? "border-destructive/70 focus:border-primary" : "border-border focus:border-primary"
+                  } rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary`}
                 />
               </div>
               {errors.jobTitle && (
-                <p className="text-xs text-destructive mt-1">{errors.jobTitle}</p>
+                <p className="text-xs text-destructive mt-1 min-w-0 break-words">{errors.jobTitle}</p>
               )}
             </div>
 
@@ -347,11 +347,11 @@ export default function PersonalInfoPage() {
                   name="experienceLevel"
                   value={experienceLevel}
                   onChange={handleFieldChange}
-                  className={`w-full bg-muted border ${
+                  className={`w-full bg-background border focus:border-primary ${
                     errors.experienceLevel
-                      ? "border-red-500/70"
-                      : "border-border"
-                  } rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all`}
+                      ? "border-destructive/70 focus:border-primary"
+                      : "border-border focus:border-primary"
+                  } rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary`}
                 >
                   {EXPERIENCE_LEVELS.map((lvl) => (
                     <option key={lvl} value={lvl}>
@@ -361,7 +361,7 @@ export default function PersonalInfoPage() {
                 </select>
               </div>
               {errors.experienceLevel && (
-                <p className="text-xs text-destructive mt-1">
+                <p className="text-xs text-destructive mt-1 min-w-0 break-words">
                   {errors.experienceLevel}
                 </p>
               )}
@@ -369,7 +369,7 @@ export default function PersonalInfoPage() {
           </div>
 
           {/* Full Name & Email */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 min-w-0 [&>*]:min-w-0">
             <div>
               <label
                 htmlFor="fullname"
@@ -386,13 +386,13 @@ export default function PersonalInfoPage() {
                   value={form.fullname}
                   onChange={handleFieldChange}
                   placeholder="Your full name"
-                  className={`w-full bg-muted border ${
-                    errors.fullname ? "border-red-500/70" : "border-border"
-                  } rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all`}
+                  className={`w-full bg-background border focus:border-primary ${
+                    errors.fullname ? "border-destructive/70 focus:border-primary" : "border-border focus:border-primary"
+                  } rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary`}
                 />
               </div>
               {errors.fullname && (
-                <p className="text-xs text-destructive mt-1">{errors.fullname}</p>
+                <p className="text-xs text-destructive mt-1 min-w-0 break-words">{errors.fullname}</p>
               )}
             </div>
 
@@ -412,19 +412,19 @@ export default function PersonalInfoPage() {
                   value={form.email}
                   onChange={handleFieldChange}
                   placeholder="you@example.com"
-                  className={`w-full bg-muted border ${
-                    errors.email ? "border-red-500/70" : "border-border"
-                  } rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all`}
+                  className={`w-full bg-background border focus:border-primary ${
+                    errors.email ? "border-destructive/70 focus:border-primary" : "border-border focus:border-primary"
+                  } rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary`}
                 />
               </div>
               {errors.email && (
-                <p className="text-xs text-destructive mt-1">{errors.email}</p>
+                <p className="text-xs text-destructive mt-1 min-w-0 break-words">{errors.email}</p>
               )}
             </div>
           </div>
 
           {/* Mobile & Address */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 min-w-0 [&>*]:min-w-0">
             <div>
               <label
                 htmlFor="mobile"
@@ -442,13 +442,13 @@ export default function PersonalInfoPage() {
                   value={form.mobile}
                   onChange={handleFieldChange}
                   placeholder="9876543210"
-                  className={`w-full bg-muted border ${
-                    errors.mobile ? "border-red-500/70" : "border-border"
-                  } rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all`}
+                  className={`w-full bg-background border focus:border-primary ${
+                    errors.mobile ? "border-destructive/70 focus:border-primary" : "border-border focus:border-primary"
+                  } rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary`}
                 />
               </div>
               {errors.mobile && (
-                <p className="text-xs text-destructive mt-1">{errors.mobile}</p>
+                <p className="text-xs text-destructive mt-1 min-w-0 break-words">{errors.mobile}</p>
               )}
             </div>
 
@@ -468,19 +468,19 @@ export default function PersonalInfoPage() {
                   value={form.address}
                   onChange={handleFieldChange}
                   placeholder="Pune, Maharashtra"
-                  className={`w-full bg-muted border ${
-                    errors.address ? "border-red-500/70" : "border-border"
-                  } rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all`}
+                  className={`w-full bg-background border focus:border-primary ${
+                    errors.address ? "border-destructive/70 focus:border-primary" : "border-border focus:border-primary"
+                  } rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary`}
                 />
               </div>
               {errors.address && (
-                <p className="text-xs text-destructive mt-1">{errors.address}</p>
+                <p className="text-xs text-destructive mt-1 min-w-0 break-words">{errors.address}</p>
               )}
             </div>
           </div>
 
           {/* Social & Coding Links */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-border">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 pt-5 border-t border-border min-w-0 [&>*]:min-w-0">
             <div>
               <label
                 htmlFor="github"
@@ -497,7 +497,7 @@ export default function PersonalInfoPage() {
                   value={form.github ?? ""}
                   onChange={handleFieldChange}
                   placeholder="https://github.com/username"
-                  className="w-full bg-muted border border-border rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all"
+                  className="w-full bg-background border border-border rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary"
                 />
               </div>
             </div>
@@ -518,7 +518,7 @@ export default function PersonalInfoPage() {
                   value={form.linkedin ?? ""}
                   onChange={handleFieldChange}
                   placeholder="https://linkedin.com/in/username"
-                  className="w-full bg-muted border border-border rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all"
+                  className="w-full bg-background border border-border rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary"
                 />
               </div>
             </div>
@@ -539,7 +539,7 @@ export default function PersonalInfoPage() {
                   value={form.portfolio ?? ""}
                   onChange={handleFieldChange}
                   placeholder="https://yourportfolio.dev"
-                  className="w-full bg-muted border border-border rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all"
+                  className="w-full bg-background border border-border rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary"
                 />
               </div>
             </div>
@@ -560,7 +560,7 @@ export default function PersonalInfoPage() {
                   value={form.leetcode ?? ""}
                   onChange={handleFieldChange}
                   placeholder="https://leetcode.com/u/username"
-                  className="w-full bg-muted border border-border rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all"
+                  className="w-full bg-background border border-border rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary"
                 />
               </div>
             </div>
@@ -568,12 +568,12 @@ export default function PersonalInfoPage() {
         </div>
 
         {/* Navigation */}
-        <div className="flex items-center justify-end gap-3 mt-8">
+        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between [&>button]:w-full sm:[&>button]:w-auto [&>div]:grid [&>div]:grid-cols-1 [&>div]:gap-3 min-[400px]:[&>div]:grid-cols-2 sm:[&>div]:flex [&_button]:justify-center">
           <button
             type="button"
             onClick={() => handleSave(false)}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl text-sm font-medium bg-muted hover:bg-muted/80 text-muted-foreground border border-border disabled:opacity-50 transition-all flex items-center gap-2"
+            className="px-5 py-2.5 rounded-xl text-sm font-medium bg-muted/70 hover:bg-muted text-foreground border border-border disabled:opacity-50 transition-all flex items-center gap-2 min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             {saving && !successMsg && (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -585,7 +585,7 @@ export default function PersonalInfoPage() {
             type="button"
             onClick={() => handleSave(true)}
             disabled={saving}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:bg-primary/90 text-primary-foreground border border-primary/40 shadow-lg shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 text-primary-foreground border border-primary/40 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all min-h-11 justify-center active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             {saving ? (
               <>

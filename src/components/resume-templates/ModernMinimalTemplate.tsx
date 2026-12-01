@@ -8,9 +8,9 @@ export default function ModernMinimalTemplate({ resume }: ResumeTemplateProps) {
 
   const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
     <section className="mt-5 first:mt-0">
-      <div className="flex items-center gap-3 mb-2.5">
+      <div className="flex items-center gap-3 mb-2.5 min-w-0">
         <span
-          className="w-1 h-4 rounded-full shrink-0"
+          className="w-1 h-4 rounded-full shrink-0 max-w-full [overflow-wrap:anywhere]"
           style={{ background: "#51f0a8" }}
         />
         <h3 className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
@@ -30,7 +30,7 @@ export default function ModernMinimalTemplate({ resume }: ResumeTemplateProps) {
 
   return (
     <article
-      className="resume-sheet bg-white text-slate-900"
+      className="resume-sheet min-w-0 [overflow-wrap:anywhere] print:overflow-visible print:[break-inside:auto]! bg-white text-slate-900"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       {/* ── Accent top bar ───────────────────────────────────────── */}
@@ -40,8 +40,8 @@ export default function ModernMinimalTemplate({ resume }: ResumeTemplateProps) {
       />
 
       {/* ── Header ──────────────────────────────────────────────── */}
-      <header className="pb-4 border-b border-slate-100">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+      <header className="pb-4 border-b border-slate-100 print:block!">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 min-w-0 [&>*]:min-w-0">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
               {info.fullname || "Your Full Name"}
@@ -56,7 +56,7 @@ export default function ModernMinimalTemplate({ resume }: ResumeTemplateProps) {
               </p>
             )}
           </div>
-          <div className="text-right text-[10px] text-slate-500 space-y-0.5 leading-relaxed">
+          <div className="min-w-0 text-left sm:text-right print:text-right text-[10px] text-slate-500 space-y-0.5 leading-relaxed">
             {info.email && <div>{info.email}</div>}
             {info.mobile && <div>{info.mobile}</div>}
             {info.address && <div>{info.address}</div>}
@@ -65,7 +65,7 @@ export default function ModernMinimalTemplate({ resume }: ResumeTemplateProps) {
 
         {/* Profile links row */}
         {profileLinks.length > 0 && (
-          <div className="flex flex-wrap gap-3 mt-2">
+          <div className="flex flex-wrap gap-3 mt-2 min-w-0">
             {profileLinks.map(({ label, url }) => (
               <a
                 key={label}
@@ -92,11 +92,11 @@ export default function ModernMinimalTemplate({ resume }: ResumeTemplateProps) {
       {/* ── Skills — pill tags ───────────────────────────────────── */}
       {resume.skills && resume.skills.length > 0 && (
         <Section title="Technical Skills">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1.5 min-w-0">
             {resume.skills.map((skill, i) => (
               <span
                 key={i}
-                className="px-2.5 py-0.5 rounded-full text-[10px] font-medium border"
+                className="px-2.5 py-0.5 rounded-full text-[10px] font-medium border max-w-full [overflow-wrap:anywhere]"
                 style={{
                   background: "#f0fdf8",
                   color: "#0d9f5d",
@@ -116,13 +116,13 @@ export default function ModernMinimalTemplate({ resume }: ResumeTemplateProps) {
           <div className="space-y-3.5">
             {resume.workExperience.map((exp, i) => (
               <div key={i}>
-                <div className="flex items-baseline justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3 print:flex-row print:items-baseline [&>*]:min-w-0 min-w-0">
                   <div>
                     <span className="text-sm font-bold text-slate-900">{exp.position}</span>
                     <span className="text-xs text-slate-500"> @ {exp.company}</span>
                   </div>
                   <span
-                    className="text-[10px] font-mono shrink-0 ml-2"
+                    className="text-[10px] font-mono max-w-full sm:max-w-[45%] print:max-w-[45%] sm:text-right print:text-right"
                     style={{ color: "#0d9f5d" }}
                   >
                     {exp.startDate} – {exp.endDate}
@@ -145,9 +145,9 @@ export default function ModernMinimalTemplate({ resume }: ResumeTemplateProps) {
           <div className="space-y-3.5">
             {resume.projects.map((proj, i) => (
               <div key={i}>
-                <div className="flex items-baseline justify-between flex-wrap gap-1">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3 print:flex-row print:items-baseline [&>*]:min-w-0 flex-wrap min-w-0">
                   <span className="text-sm font-bold text-slate-900">{proj.title}</span>
-                  <div className="flex items-center gap-3 text-[10px]" style={{ color: "#0d9f5d" }}>
+                  <div className="flex items-center gap-3 text-[10px] min-w-0" style={{ color: "#0d9f5d" }}>
                     {proj.githubUrl && (
                       <a href={proj.githubUrl} target="_blank" rel="noreferrer" className="underline">
                         GitHub
@@ -182,13 +182,13 @@ export default function ModernMinimalTemplate({ resume }: ResumeTemplateProps) {
           <div className="space-y-2">
             {resume.education.map((edu, i) => (
               <div key={i}>
-                <div className="flex items-baseline justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3 print:flex-row print:items-baseline [&>*]:min-w-0 min-w-0">
                   <div>
                     <span className="text-sm font-bold text-slate-900">{edu.degree}</span>
                     <span className="text-xs text-slate-500"> · {edu.institution}</span>
                   </div>
                   <span
-                    className="text-[10px] font-mono shrink-0 ml-2"
+                    className="text-[10px] font-mono max-w-full sm:max-w-[45%] print:max-w-[45%] sm:text-right print:text-right"
                     style={{ color: "#0d9f5d" }}
                   >
                     {edu.startDate} – {edu.endDate}

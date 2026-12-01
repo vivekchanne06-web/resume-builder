@@ -209,16 +209,16 @@ function ExperienceFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center px-3 py-4 sm:px-4 min-w-0 [&>*]:min-w-0">
       <div
-        className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+        className="absolute inset-0 bg-background/80 backdrop-blur-sm"
         onClick={onClose}
       />
 
-      <div className="relative bg-card border border-border rounded-2xl p-6 w-full max-w-xl shadow-2xl max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+      <div className="relative bg-card border border-border rounded-2xl p-4 sm:p-6 w-full max-w-xl shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain text-card-foreground">
+        <div className="flex items-center justify-between mb-6 min-w-0 [&>*]:min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0 [&>*]:min-w-0">
+            <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center min-w-0 [&>*]:min-w-0">
               <Briefcase className="w-4 h-4 text-accent-foreground" />
             </div>
             <h2 className="text-base font-semibold text-foreground">
@@ -229,22 +229,22 @@ function ExperienceFormModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {errors.ai && (
-          <div className="mb-4 flex items-start gap-2.5 bg-destructive/10 border border-destructive/30 rounded-xl p-3.5">
+          <div className="mb-4 flex items-start gap-2.5 bg-destructive/10 border border-destructive/30 rounded-xl p-3.5 min-w-0 [&>*]:min-w-0">
             <AlertCircle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
-            <p className="text-xs text-destructive">{errors.ai}</p>
+            <p className="text-xs text-destructive min-w-0 break-words">{errors.ai}</p>
           </div>
         )}
 
         <div className="space-y-4">
           {/* Company & Position */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 min-w-0 [&>*]:min-w-0">
             <div>
               <label className="block text-sm font-medium text-foreground mb-1.5">
                 Company <span className="text-destructive">*</span>
@@ -257,13 +257,13 @@ function ExperienceFormModal({
                   value={form.company}
                   onChange={handleFieldChange}
                   placeholder="e.g. Acme Tech"
-                  className={`w-full bg-muted border ${
-                    errors.company ? "border-red-500/70" : "border-border"
-                  } rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all`}
+                  className={`w-full bg-background border focus:border-primary ${
+                    errors.company ? "border-destructive/70 focus:border-primary" : "border-border focus:border-primary"
+                  } rounded-xl pl-10 pr-3.5 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary`}
                 />
               </div>
               {errors.company && (
-                <p className="text-xs text-destructive mt-1">{errors.company}</p>
+                <p className="text-xs text-destructive mt-1 min-w-0 break-words">{errors.company}</p>
               )}
             </div>
 
@@ -277,18 +277,18 @@ function ExperienceFormModal({
                 value={form.position}
                 onChange={handleFieldChange}
                 placeholder="e.g. Full-Stack Developer"
-                className={`w-full bg-muted border ${
-                  errors.position ? "border-red-500/70" : "border-border"
-                } rounded-xl px-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all`}
+                className={`w-full bg-background border focus:border-primary ${
+                  errors.position ? "border-destructive/70 focus:border-primary" : "border-border focus:border-primary"
+                } rounded-xl px-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary`}
               />
               {errors.position && (
-                <p className="text-xs text-destructive mt-1">{errors.position}</p>
+                <p className="text-xs text-destructive mt-1 min-w-0 break-words">{errors.position}</p>
               )}
             </div>
           </div>
 
           {/* Start & End Date */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 min-w-0 [&>*]:min-w-0">
             <div>
               <label className="block text-sm font-medium text-foreground mb-1.5">
                 Start Date <span className="text-destructive">*</span>
@@ -300,13 +300,13 @@ function ExperienceFormModal({
                   name="startDate"
                   value={form.startDate}
                   onChange={handleFieldChange}
-                  className={`w-full bg-muted border ${
-                    errors.startDate ? "border-red-500/70" : "border-border"
-                  } rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all`}
+                  className={`w-full bg-background border focus:border-primary ${
+                    errors.startDate ? "border-destructive/70 focus:border-primary" : "border-border focus:border-primary"
+                  } rounded-xl pl-10 pr-3.5 py-2.5 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary`}
                 />
               </div>
               {errors.startDate && (
-                <p className="text-xs text-destructive mt-1">{errors.startDate}</p>
+                <p className="text-xs text-destructive mt-1 min-w-0 break-words">{errors.startDate}</p>
               )}
             </div>
 
@@ -320,23 +320,23 @@ function ExperienceFormModal({
                 value={form.endDate}
                 onChange={handleFieldChange}
                 placeholder="e.g. 2026-10 or Present"
-                className={`w-full bg-muted border ${
-                  errors.endDate ? "border-red-500/70" : "border-border"
-                } rounded-xl px-4 py-2.5 text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all`}
+                className={`w-full bg-background border focus:border-primary ${
+                  errors.endDate ? "border-destructive/70 focus:border-primary" : "border-border focus:border-primary"
+                } rounded-xl px-4 py-2.5 text-base sm:text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition-all min-w-0 max-w-full focus:border-primary`}
               />
               {errors.endDate && (
-                <p className="text-xs text-destructive mt-1">{errors.endDate}</p>
+                <p className="text-xs text-destructive mt-1 min-w-0 break-words">{errors.endDate}</p>
               )}
             </div>
           </div>
 
           {/* AI Context Controls: Tech Stack + Years */}
           <div className="bg-muted/40 border border-border rounded-xl p-4 space-y-3">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between min-w-0 [&>*]:min-w-0">
               <span className="text-xs font-semibold text-accent-foreground">
                 AI Generation Parameters
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 min-w-0 [&>*]:min-w-0">
                 <label
                   htmlFor="years-input"
                   className="text-xs text-muted-foreground"
@@ -352,13 +352,13 @@ function ExperienceFormModal({
                   onChange={(e) =>
                     setNumberOfYears(Math.max(1, Number(e.target.value) || 1))
                   }
-                  className="w-16 bg-card border border-border rounded-lg px-2.5 py-1 text-xs text-foreground text-center focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="w-16 bg-card border border-border rounded-lg px-2.5 py-1 text-xs text-foreground text-center focus:outline-none focus:ring-2 focus:ring-ring/40 min-w-0 max-w-full focus:border-primary"
                 />
               </div>
             </div>
 
-            <div className="flex gap-2">
-              <div className="relative flex-1">
+            <div className="flex gap-2 min-w-0 [&>*]:min-w-0">
+              <div className="relative flex-1 min-w-0 [&>*]:min-w-0">
                 <Layers className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
                 <input
                   type="text"
@@ -366,31 +366,31 @@ function ExperienceFormModal({
                   onChange={(e) => setTechInput(e.target.value)}
                   onKeyDown={handleTechKeyDown}
                   placeholder="Add tech used in role (e.g. React, Node.js, MongoDB)"
-                  className="w-full bg-card border border-border rounded-xl pl-9 pr-3 py-2 text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full bg-card border border-border rounded-xl pl-9 pr-3 py-2 text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 min-w-0 max-w-full focus:border-primary"
                 />
               </div>
               <button
                 type="button"
                 onClick={handleAddTech}
-                className="px-3 py-2 rounded-xl text-xs font-medium bg-card hover:bg-muted/80 text-foreground border border-border transition-all"
+                className="px-3 py-2.5 rounded-xl text-xs font-medium bg-card hover:bg-muted text-foreground border border-border transition-all min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
               >
                 Add Tech
               </button>
             </div>
 
             {techStack.length > 0 && (
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5 min-w-0 [&>*]:min-w-0">
                 {techStack.map((tech, idx) => (
                   <span
                     key={`${tech}-${idx}`}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-primary/10 text-accent-foreground border border-primary/20"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-accent text-accent-foreground border border-primary/20 max-w-full [overflow-wrap:anywhere]"
                   >
                     {tech}
                     <button
                       type="button"
                       onClick={() => handleRemoveTech(idx)}
                       aria-label={`Remove ${tech}`}
-                      className="text-accent-foreground/70 hover:text-foreground"
+                      className="text-accent-foreground/70 hover:text-foreground min-h-8 min-w-8 shrink-0 inline-flex items-center justify-center rounded-lg hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -402,7 +402,7 @@ function ExperienceFormModal({
 
           {/* Description + AI Button */}
           <div>
-            <div className="flex items-center justify-between mb-1.5">
+            <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between mb-1.5 min-w-0 [&>*]:min-w-0">
               <label className="text-sm font-medium text-foreground">
                 Description <span className="text-destructive">*</span>
               </label>
@@ -410,7 +410,7 @@ function ExperienceFormModal({
                 type="button"
                 onClick={handleGenerateExperience}
                 disabled={generating}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-primary hover:bg-primary/90 text-primary-foreground border border-primary/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-primary hover:brightness-105 text-primary-foreground border border-primary/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all min-h-11 justify-center shadow-sm active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
               >
                 {generating ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -428,22 +428,22 @@ function ExperienceFormModal({
               rows={6}
               disabled={generating}
               placeholder="Key responsibilities, delivered features, and quantified outcomes..."
-              className={`w-full bg-muted border ${
-                errors.description ? "border-red-500/70" : "border-border"
-              } rounded-xl px-4 py-3 text-sm text-foreground placeholder-muted-foreground resize-none leading-relaxed focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 transition-all`}
+              className={`w-full bg-background border focus:border-primary ${
+                errors.description ? "border-destructive/70 focus:border-primary" : "border-border focus:border-primary"
+              } rounded-xl px-4 py-3 text-base sm:text-sm text-foreground placeholder-muted-foreground resize-none leading-relaxed focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:opacity-50 transition-all min-w-0 max-w-full focus:border-primary`}
             />
             {errors.description && (
-              <p className="text-xs text-destructive mt-1">{errors.description}</p>
+              <p className="text-xs text-destructive mt-1 min-w-0 break-words">{errors.description}</p>
             )}
           </div>
         </div>
 
-        <div className="flex gap-3 mt-6">
+        <div className="flex flex-col sm:flex-row gap-3 border-t border-border pt-5 mt-6 min-w-0 [&>*]:min-w-0">
           <button
             type="button"
             onClick={onClose}
             disabled={generating}
-            className="flex-1 py-2.5 rounded-xl text-sm font-medium bg-muted hover:bg-muted/80 text-muted-foreground border border-border transition-all"
+            className="flex-1 py-2.5 rounded-xl text-sm font-medium bg-muted/70 hover:bg-muted text-foreground border border-border transition-all min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             Cancel
           </button>
@@ -451,7 +451,7 @@ function ExperienceFormModal({
             type="button"
             onClick={handleSaveEntry}
             disabled={generating}
-            className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:bg-primary/90 text-primary-foreground transition-all"
+            className="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 text-primary-foreground transition-all min-h-11 justify-center shadow-sm active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             {editIndex !== null ? "Update Experience" : "Add Experience"}
           </button>
@@ -570,15 +570,15 @@ export default function ExperiencePage() {
 
   if (pageLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center overflow-x-hidden [overflow-wrap:anywhere] [&_svg]:shrink-0 min-w-0 [&>*]:min-w-0">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden [overflow-wrap:anywhere] [&_svg]:shrink-0">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 min-w-0 overflow-x-hidden pb-10 sm:pb-14">
         {modalOpen && (
           <ExperienceFormModal
             initial={formInitial}
@@ -595,18 +595,18 @@ export default function ExperiencePage() {
 
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-3 mb-2 min-w-0 [&>*]:min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 min-w-0 [&>*]:min-w-0">
               <Briefcase className="w-5 h-5 text-accent-foreground" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-foreground">Work Experience</h1>
-              <p className="text-xs text-muted-foreground mt-0.5">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">Work Experience</h1>
+              <p className="text-xs text-muted-foreground mt-0.5 font-mono leading-relaxed">
                 Step 5 of 8 · Resume Builder
               </p>
             </div>
           </div>
-          <p className="text-sm text-muted-foreground mt-4 leading-relaxed">
+          <p className="text-sm text-muted-foreground mt-4 leading-relaxed min-w-0 break-words">
             Add internships, full-time roles, or freelance work with measurable
             outcomes. Generate ATS-aligned bullet points using AI.
           </p>
@@ -614,14 +614,14 @@ export default function ExperiencePage() {
 
         {/* Alerts */}
         {error && (
-          <div className="mb-5 flex items-start gap-3 bg-destructive/10 border border-destructive/30 rounded-xl p-4">
+          <div className="mb-5 flex items-start gap-3 bg-destructive/10 border border-destructive/30 rounded-xl p-4 min-w-0 [&>*]:min-w-0">
             <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
-            <p className="text-sm text-destructive">{error}</p>
+            <p className="text-sm text-destructive min-w-0 break-words">{error}</p>
           </div>
         )}
 
         {successMsg && (
-          <div className="mb-5 flex items-start gap-3 bg-primary/10 border border-primary/30 rounded-xl p-4">
+          <div className="mb-5 flex items-start gap-3 bg-primary/10 border border-primary/30 rounded-xl p-4 min-w-0 [&>*]:min-w-0">
             <CheckCircle2 className="w-5 h-5 text-accent-foreground shrink-0 mt-0.5" />
             <p className="text-sm text-accent-foreground">{successMsg}</p>
           </div>
@@ -633,11 +633,11 @@ export default function ExperiencePage() {
             {experiences.map((exp, index) => (
               <div
                 key={exp._id ?? `${exp.company}-${index}`}
-                className="bg-card border border-border hover:border-primary/30 rounded-2xl p-5 transition-all"
+                className="bg-card border border-border hover:border-primary/30 rounded-2xl p-4 sm:p-5 transition-all shadow-sm hover:shadow-md text-card-foreground [&>div]:flex-col sm:[&>div]:flex-row [&>div>div:last-child]:self-end"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2.5 flex-wrap">
+                <div className="flex items-start justify-between gap-4 min-w-0 [&>*]:min-w-0">
+                  <div className="min-w-0 flex-1 [&>*]:min-w-0">
+                    <div className="flex items-center gap-2.5 flex-wrap min-w-0 [&>*]:min-w-0">
                       <h3 className="text-base font-semibold text-foreground">
                         {exp.position}
                       </h3>
@@ -650,17 +650,17 @@ export default function ExperiencePage() {
                       {exp.startDate} → {exp.endDate}
                     </p>
 
-                    <p className="text-xs text-foreground mt-3 whitespace-pre-line leading-relaxed">
+                    <p className="text-xs text-foreground mt-3 whitespace-pre-line leading-relaxed min-w-0 break-words">
                       {exp.description}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center gap-1.5 shrink-0 min-w-0 [&>*]:min-w-0">
                     <button
                       type="button"
                       onClick={() => openEditModal(index)}
                       aria-label={`Edit ${exp.position}`}
-                      className="w-8 h-8 rounded-xl flex items-center justify-center bg-muted hover:bg-primary/10 text-muted-foreground hover:text-accent-foreground border border-border transition-all"
+                      className="w-11 h-11 rounded-xl flex items-center justify-center bg-muted/70 hover:bg-primary/10 text-foreground hover:text-accent-foreground border border-border transition-all min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
@@ -668,7 +668,7 @@ export default function ExperiencePage() {
                       type="button"
                       onClick={() => handleDeleteExperience(index)}
                       aria-label={`Delete ${exp.position}`}
-                      className="w-8 h-8 rounded-xl flex items-center justify-center bg-muted hover:bg-destructive/10 text-muted-foreground hover:text-destructive border border-border transition-all"
+                      className="w-11 h-11 rounded-xl flex items-center justify-center bg-muted/70 hover:bg-destructive/10 text-foreground hover:text-destructive border border-border transition-all min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -678,8 +678,8 @@ export default function ExperiencePage() {
             ))}
           </div>
         ) : (
-          <div className="border-2 border-dashed border-border rounded-2xl p-10 flex flex-col items-center justify-center text-center mb-5">
-            <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center mb-4">
+          <div className="border-2 border-dashed border-border rounded-2xl p-6 sm:p-10 flex flex-col items-center justify-center text-center mb-5 min-w-0 [&>*]:min-w-0">
+            <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center mb-4 min-w-0 [&>*]:min-w-0">
               <Briefcase className="w-7 h-7 text-muted-foreground" />
             </div>
             <h3 className="text-sm font-semibold text-foreground mb-1">
@@ -692,7 +692,7 @@ export default function ExperiencePage() {
             <button
               type="button"
               onClick={openAddModal}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-primary hover:bg-primary/90 text-primary-foreground transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 text-primary-foreground transition-all min-h-11 justify-center shadow-sm active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               <Plus className="w-4 h-4" />
               Add Experience
@@ -704,7 +704,7 @@ export default function ExperiencePage() {
           <button
             type="button"
             onClick={openAddModal}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-medium text-accent-foreground border border-dashed border-primary/30 hover:border-primary/60 hover:bg-primary/5 transition-all mb-8"
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-medium text-accent-foreground border border-dashed border-primary/30 hover:border-primary/60 hover:bg-primary/5 transition-all mb-8 min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             <Plus className="w-4 h-4" />
             Add Another Experience
@@ -712,23 +712,23 @@ export default function ExperiencePage() {
         )}
 
         {/* Navigation */}
-        <div className="flex items-center justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between [&>button]:w-full sm:[&>button]:w-auto [&>div]:grid [&>div]:grid-cols-1 [&>div]:gap-3 min-[400px]:[&>div]:grid-cols-2 sm:[&>div]:flex [&_button]:justify-center">
           <button
             type="button"
             onClick={() => router.push(`/resume/${resumeId}/projects`)}
             disabled={saving}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-muted hover:bg-muted/80 text-muted-foreground border border-border disabled:opacity-50 transition-all"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-muted/70 hover:bg-muted text-foreground border border-border disabled:opacity-50 transition-all min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
           >
             <ChevronLeft className="w-4 h-4" />
             Back
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0 [&>*]:min-w-0">
             <button
               type="button"
               onClick={() => handleSave(false)}
               disabled={saving}
-              className="px-5 py-2.5 rounded-xl text-sm font-medium bg-muted hover:bg-muted/80 text-muted-foreground border border-border disabled:opacity-50 transition-all flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl text-sm font-medium bg-muted/70 hover:bg-muted text-foreground border border-border disabled:opacity-50 transition-all flex items-center gap-2 min-h-11 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               {saving && !successMsg && (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -740,7 +740,7 @@ export default function ExperiencePage() {
               type="button"
               onClick={() => handleSave(true)}
               disabled={saving}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:bg-primary/90 text-primary-foreground border border-primary/40 shadow-lg shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-primary hover:brightness-105 text-primary-foreground border border-primary/40 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all min-h-11 justify-center active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none"
             >
               {saving ? (
                 <>
